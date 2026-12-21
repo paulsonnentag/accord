@@ -93,20 +93,21 @@ python -m accord.try_it --words my_words.txt
 
 ## Learn it: the trainer
 
-**https://paulsonnentag.github.io/accord/** teaches the seven presses and
-their letter groups, step by step:
+**https://paulsonnentag.github.io/accord/** teaches the presses a few letters
+at a time:
 
-1. the presses themselves;
-2. letters, three at a time, most frequent first;
-3. the 200 most common words;
-4. "next candidate" for words that share presses;
-5. whole sentences.
+- Level 1 starts with the four most frequent letters (e t o a). Each level
+  adds two more, in order of how often they're used.
+- You practise real words made only of the letters you already know.
+- A level passes at 95% of presses right the first time, and that unlocks the
+  next one. The last level is whole sentences.
+- New letters are shown once, when a level starts. While you type, the press
+  is shown only after a mistake.
+- The Stats page shows your speed, accuracy and your weakest letters.
 
 It runs on a phone held like the grip (four touch pads under your fingertips)
 or on a computer keyboard (J K L ; for the right hand, F D S A for the left).
-Each lesson unlocks the next at 95% accuracy. Your press log and a confusion
-matrix can be exported from the Stats page. For now the trainer covers letters
-only: spaces and punctuation are skipped for you.
+For now it covers letters only: spaces and punctuation are skipped for you.
 
 ## Try it on a normal keyboard
 
