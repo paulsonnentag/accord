@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Stochord trainer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Stochord trainer</h1>
+  <nav>
+    <button data-view="lessons" class="active">Lessons</button>
+    <button data-view="practice">Practice</button>
+    <button data-view="stats">Stats</button>
+    <button data-view="settings">Settings</button>
+  </nav>
+</header>
+
+<main>
+  <section id="view-lessons" class="view"></section>
+
+  <section id="view-practice" class="view hidden"></section>
+
+  <section id="view-exercise" class="view hidden">
+    <div class="ex-head">
+      <button id="ex-back" class="link">&larr; Lessons</button>
+      <span id="ex-title"></span>
+      <span id="ex-live"></span>
+    </div>
+    <div id="target" class="target"></div>
+    <div class="decoded-label">Decoded <span id="decoder-name"></span></div>
+    <div id="decoded" class="decoded"></div>
+    <div id="hint" class="hint"></div>
+    <div id="error-name" class="error-name"></div>
+    <div id="result" class="result hidden"></div>
+  </section>
+
+  <section id="view-stats" class="view hidden"></section>
+
+  <section id="view-settings" class="view hidden"></section>
+</main>
+
+<div id="pads" class="pads hidden">
+  <div id="finger-pads"></div>
+  <div id="thumb-pad" class="pad thumb">T</div>
+</div>
+
+<script src="decoder.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

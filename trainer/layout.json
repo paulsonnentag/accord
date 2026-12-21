@@ -1,0 +1,35 @@
+{
+  "name": "accord",
+  "letters": {
+    "I": "aht",
+    "M": "egmx",
+    "R": "fipvyz",
+    "P": "cdo",
+    "I+M": "bln",
+    "M+R": "ksu",
+    "R+P": "jqrw"
+  },
+  "editing": {
+    "I+M+R": "next",
+    "M+R+P": "enter",
+    "I+M+R+P": "backspace"
+  },
+  "digits": {
+    "I": "1",
+    "M": "2",
+    "R": "3",
+    "P": "4",
+    "I+M": "5",
+    "M+R": "6",
+    "R+P": "7",
+    "I+M+R": "8",
+    "M+R+P": "9",
+    "I+M+R+P": "0"
+  },
+  "thumb_taps": {
+    "1": " ",
+    "2": ". ",
+    "3": "! ",
+    "4": "? "
+  }
+}
