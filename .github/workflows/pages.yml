@@ -4,7 +4,7 @@ name: Deploy trainer to GitHub Pages
 
 on:
   push:
-    branches: [main, claude/elegant-thompson-hzhhl6]
+    branches: [main]
     paths: [trainer/**, .github/workflows/pages.yml]
   workflow_dispatch:
 
