@@ -91,9 +91,26 @@ pressed:
 python -m accord.try_it --words my_words.txt
 ```
 
+## Learn it: the trainer
+
+**https://paulsonnentag.github.io/accord/** teaches the seven presses and
+their letter groups, step by step:
+
+1. the presses themselves;
+2. letters, three at a time, most frequent first;
+3. the 200 most common words;
+4. "next candidate" for words that share presses;
+5. whole sentences.
+
+It runs on a phone held like the grip (four touch pads under your fingertips)
+or on a computer keyboard (J K L ; for the right hand, F D S A for the left).
+Each lesson unlocks the next at 95% accuracy. Your press log and a confusion
+matrix can be exported from the Stats page. For now the trainer covers letters
+only: spaces and punctuation are skipped for you.
+
 ## Try it on a normal keyboard
 
-You don't need the hardware to try the system:
+You don't need the hardware to try the decoder either:
 
 ```
 pip install -r requirements.txt   # torch: see requirements.txt
