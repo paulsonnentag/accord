@@ -1,0 +1,385 @@
+{
+ "model": "accord.pt",
+ "groups": [
+  "aht",
+  "egmx",
+  "fipvyz",
+  "cdo",
+  "bln",
+  "ksu",
+  "jqrw"
+ ],
+ "layout": {
+  "name": "accord",
+  "presses": {
+   "I": "aht",
+   "M": "egmx",
+   "R": "fipvyz",
+   "P": "cdo",
+   "I+M": "bln",
+   "M+R": "ksu",
+   "R+P": "jqrw"
+  },
+  "note": "chosen layout: ties with best7 on accuracy (n-gram), less load on weak presses",
+  "dev_word_accuracy_bigram": 0.98682
+ },
+ "steps": 2931,
+ "sources": {
+  "web": {
+   "words": 45775,
+   "word_acc": 0.84378,
+   "word_acc_known": 0.85704,
+   "word_acc_oov": 0.08861,
+   "oov_rate": 0.01726,
+   "exact_word_acc": 0.76802,
+   "segment_acc": 0.1335,
+   "top3_acc": 0.90486,
+   "case_acc": 0.94912,
+   "comma_precision": 0.5625,
+   "comma_recall": 0.00434,
+   "apostrophe_precision": 0.82957,
+   "apostrophe_recall": 0.52373,
+   "streaming_no_lookahead_acc": 0.83039,
+   "streaming_one_word_lookahead_acc": 0.83104,
+   "baseline_word_acc": 0.96299,
+   "baseline_word_acc_known": 0.9799,
+   "hybrid_word_acc": 0.87295,
+   "hybrid_word_acc_known": 0.88668,
+   "hybrid_word_acc_oov": 0.08673
+  },
+  "reddit": {
+   "words": 42485,
+   "word_acc": 0.91649,
+   "word_acc_known": 0.92,
+   "word_acc_oov": 0.15385,
+   "oov_rate": 0.00459,
+   "exact_word_acc": 0.8693,
+   "segment_acc": 0.306,
+   "top3_acc": 0.95657,
+   "case_acc": 0.98929,
+   "comma_precision": 0.60714,
+   "comma_recall": 0.02906,
+   "apostrophe_precision": 0.92483,
+   "apostrophe_recall": 0.9006,
+   "streaming_no_lookahead_acc": 0.91789,
+   "streaming_one_word_lookahead_acc": 0.91744,
+   "baseline_word_acc": 0.98588,
+   "baseline_word_acc_known": 0.99042,
+   "hybrid_word_acc": 0.93651,
+   "hybrid_word_acc_known": 0.94008,
+   "hybrid_word_acc_oov": 0.15544
+  },
+  "subs": {
+   "words": 49236,
+   "word_acc": 0.87631,
+   "word_acc_known": 0.88461,
+   "word_acc_oov": 0.0789,
+   "oov_rate": 0.0103,
+   "exact_word_acc": 0.81176,
+   "segment_acc": 0.2485,
+   "top3_acc": 0.92418,
+   "case_acc": 0.97886,
+   "comma_precision": 0.92364,
+   "comma_recall": 0.08988,
+   "apostrophe_precision": 0.94238,
+   "apostrophe_recall": 0.76853,
+   "streaming_no_lookahead_acc": 0.88969,
+   "streaming_one_word_lookahead_acc": 0.89022,
+   "baseline_word_acc": 0.97593,
+   "baseline_word_acc_known": 0.98609,
+   "hybrid_word_acc": 0.89945,
+   "hybrid_word_acc_known": 0.90801,
+   "hybrid_word_acc_oov": 0.07692
+  },
+  "email": {
+   "words": 17577,
+   "word_acc": 0.88235,
+   "word_acc_known": 0.88844,
+   "word_acc_oov": 0.1338,
+   "oov_rate": 0.00808,
+   "exact_word_acc": 0.82585,
+   "segment_acc": 0.35369,
+   "top3_acc": 0.93565,
+   "case_acc": 0.96189,
+   "comma_precision": 0.33333,
+   "comma_recall": 0.00539,
+   "apostrophe_precision": 0.83568,
+   "apostrophe_recall": 0.66917,
+   "streaming_no_lookahead_acc": 0.90151,
+   "streaming_one_word_lookahead_acc": 0.90421,
+   "baseline_word_acc": 0.97605,
+   "baseline_word_acc_known": 0.984,
+   "hybrid_word_acc": 0.90612,
+   "hybrid_word_acc_known": 0.91244,
+   "hybrid_word_acc_oov": 0.1338
+  },
+  "blog": {
+   "words": 58367,
+   "word_acc": 0.87263,
+   "word_acc_known": 0.8813,
+   "word_acc_oov": 0.1203,
+   "oov_rate": 0.01139,
+   "exact_word_acc": 0.81036,
+   "segment_acc": 0.158,
+   "top3_acc": 0.92133,
+   "case_acc": 0.97029,
+   "comma_precision": 0.52688,
+   "comma_recall": 0.01933,
+   "apostrophe_precision": 0.80354,
+   "apostrophe_recall": 0.77989,
+   "streaming_no_lookahead_acc": 0.8388,
+   "streaming_one_word_lookahead_acc": 0.8388,
+   "baseline_word_acc": 0.97077,
+   "baseline_word_acc_known": 0.98196,
+   "hybrid_word_acc": 0.89689,
+   "hybrid_word_acc_known": 0.90582,
+   "hybrid_word_acc_oov": 0.12066
+  },
+  "brown": {
+   "words": 31800,
+   "word_acc": 0.85616,
+   "word_acc_known": 0.86791,
+   "word_acc_oov": 0.15939,
+   "oov_rate": 0.01657,
+   "exact_word_acc": 0.79173,
+   "segment_acc": 0.203,
+   "top3_acc": 0.91601,
+   "case_acc": 0.97047,
+   "comma_precision": 0.9,
+   "comma_recall": 0.00533,
+   "apostrophe_precision": 0.72165,
+   "apostrophe_recall": 0.39548,
+   "streaming_no_lookahead_acc": 0.8435,
+   "streaming_one_word_lookahead_acc": 0.8435,
+   "baseline_word_acc": 0.96368,
+   "baseline_word_acc_known": 0.97992,
+   "hybrid_word_acc": 0.87925,
+   "hybrid_word_acc_known": 0.89138,
+   "hybrid_word_acc_oov": 0.15939
+  }
+ },
+ "overall": {
+  "words": 213440,
+  "word_acc": 0.87682,
+  "word_acc_known": 0.88524,
+  "word_acc_oov": 0.10396,
+  "oov_rate": 0.01077,
+  "exact_word_acc": 0.81461,
+  "segment_acc": 0.23783,
+  "top3_acc": 0.92665,
+  "case_acc": 0.97116,
+  "comma_precision": 0.7673,
+  "comma_recall": 0.03756,
+  "apostrophe_precision": 0.89215,
+  "apostrophe_recall": 0.77326,
+  "streaming_no_lookahead_acc": 0.87147,
+  "streaming_one_word_lookahead_acc": 0.87185,
+  "baseline_word_acc": 0.97374,
+  "baseline_word_acc_known": 0.98434,
+  "hybrid_word_acc": 0.90099,
+  "hybrid_word_acc_known": 0.90966,
+  "hybrid_word_acc_oov": 0.1031
+ },
+ "top_confusions": [
+  [
+   "why",
+   "way",
+   95
+  ],
+  [
+   "hell",
+   "tell",
+   86
+  ],
+  [
+   "live",
+   "life",
+   82
+  ],
+  [
+   "book",
+   "look",
+   57
+  ],
+  [
+   "sex",
+   "see",
+   55
+  ],
+  [
+   "a",
+   "t",
+   53
+  ],
+  [
+   "couple",
+   "couplg",
+   53
+  ],
+  [
+   "am",
+   "he",
+   47
+  ],
+  [
+   "ass",
+   "ask",
+   44
+  ],
+  [
+   "four",
+   "your",
+   43
+  ],
+  [
+   "making",
+   "eaking",
+   41
+  ],
+  [
+   "cut",
+   "out",
+   39
+  ],
+  [
+   "the",
+   "tte",
+   39
+  ],
+  [
+   "ya",
+   "it",
+   39
+  ],
+  [
+   "met",
+   "get",
+   38
+  ],
+  [
+   "alone",
+   "along",
+   38
+  ],
+  [
+   "light",
+   "night",
+   36
+  ],
+  [
+   "low",
+   "now",
+   31
+  ],
+  [
+   "email",
+   "emain",
+   31
+  ],
+  [
+   "hold",
+   "told",
+   30
+  ],
+  [
+   "x",
+   "m",
+   29
+  ],
+  [
+   "boat",
+   "both",
+   29
+  ],
+  [
+   "trouble",
+   "arouble",
+   27
+  ],
+  [
+   "online",
+   "onling",
+   26
+  ],
+  [
+   "mail",
+   "main",
+   26
+  ],
+  [
+   "yo",
+   "id",
+   26
+  ],
+  [
+   "lm",
+   "be",
+   26
+  ],
+  [
+   "round",
+   "would",
+   25
+  ],
+  [
+   "fine",
+   "file",
+   25
+  ],
+  [
+   "bet",
+   "let",
+   25
+  ],
+  [
+   "fast",
+   "past",
+   24
+  ],
+  [
+   "best",
+   "besa",
+   24
+  ],
+  [
+   "re",
+   "we",
+   23
+  ],
+  [
+   "term",
+   "here",
+   23
+  ],
+  [
+   "tax",
+   "the",
+   23
+  ],
+  [
+   "ex",
+   "me",
+   23
+  ],
+  [
+   "add",
+   "too",
+   23
+  ],
+  [
+   "i",
+   "y",
+   23
+  ],
+  [
+   "pls",
+   "ils",
+   23
+  ],
+  [
+   "letter",
+   "better",
+   22
+  ]
+ ]
+}

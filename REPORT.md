@@ -22,7 +22,19 @@ _December 2026. All numbers can be regenerated with `scripts/setup.sh` and
 - The remaining confusions are pairs of real words with the same presses:
   *dr/or*, *book/look*, *cut/out*, *met/get*, *haha/that*.
 
-NETWORK_RESULTS
+**Decoder** (test set, 213k words from six sources, `results/final_test.json`):
+
+| Decoder | Words right | Known words | Unknown words |
+|---|---|---|---|
+| Dictionary + word bigrams | **97.4%** | **98.4%** | 0% |
+| Network + word list | 90.1% | 91.0% | 10.3% |
+| Network alone | 87.7% | 88.5% | 10.4% |
+
+The dictionary decoder is clearly better today. The network trained for only
+2.5 hours on a CPU and hasn't caught up yet (section 4). Its accuracy was
+still climbing when it stopped. Its strengths are case (97.1% right) and
+apostrophes (77% found, 89% precise), which the dictionary decoder doesn't
+produce.
 
 ## 1. Corpus
 
@@ -154,12 +166,36 @@ Three decoders are compared (`scripts/evaluate.py`):
 the right presses wins unless the network strongly prefers something else. No
 retraining is needed.
 
-NETWORK_TABLE
+Test results by source (words right; full metrics in `results/final_test.json`):
+
+| Source | Dictionary + bigrams | Network + word list | Network | Network top 3 |
+|---|---|---|---|---|
+| web | 96.3% | 87.3% | 84.4% | 90.5% |
+| reddit | 98.6% | 93.7% | 91.6% | 95.7% |
+| subtitles | 97.6% | 89.9% | 87.6% | 92.4% |
+| email | 97.6% | 90.6% | 88.2% | 93.6% |
+| blogs | 97.1% | 89.7% | 87.3% | 92.1% |
+| Brown (held-out genre) | 96.4% | 87.9% | 85.6% | 91.6% |
+| **all** | **97.4%** | **90.1%** | **87.7%** | **92.7%** |
+
+Other network numbers:
+- case: 97.1% right;
+- apostrophes: 77% recall, 89% precision;
+- commas: almost never inserted (4% recall);
+- streaming with no lookahead: 87.1%, nearly the same as decoding whole
+  sentences, so the network barely uses right-hand context yet.
+
+The network's dev letter accuracy went 54% → 84% → 95.6% at steps
+200 / 800 / 2931, and was still rising at the end.
+
+**What to use now:** the dictionary + bigram decoder for words, and the
+network for case and apostrophes and for words outside the list. The network
+should take over once it's trained longer.
 
 ## 5. Limitations and next steps
 
 - **Compute.** The network was trained on a 4-core CPU for 2.5 hours (about
-  TRAIN_TOKENS presses). That's far less than a network like this can use. A
+  24M presses, 2,931 steps). That's far less than a network like this can use. A
   GPU and a longer run (`scripts/train.py --minutes ...`) should raise its
   accuracy considerably. A layout-by-layout network comparison was also
   dropped for lack of compute. The layout was chosen with the n-gram scorer.
