@@ -1,0 +1,14 @@
+{
+  "name": "previous",
+  "presses": {
+    "I": "egm",
+    "M": "biks",
+    "R": "cloqx",
+    "P": "htv",
+    "I+M": "adfj",
+    "M+R": "nuw",
+    "R+P": "pryz"
+  },
+  "note": "layout from the earlier short optimisation run",
+  "dev_word_accuracy_bigram": 0.98545
+}

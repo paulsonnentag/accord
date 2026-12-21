@@ -1,0 +1,295 @@
+{
+ "groups": 7,
+ "kind": "unigram",
+ "steps": 20000,
+ "results": [
+  {
+   "error": 0.03191824134985689,
+   "groups": [
+    "fipqvy",
+    "cdjo",
+    "egm",
+    "htu",
+    "bnx",
+    "lrw",
+    "aksz"
+   ]
+  },
+  {
+   "error": 0.03193322643969251,
+   "groups": [
+    "cdjo",
+    "lrw",
+    "egm",
+    "bnx",
+    "fipqvy",
+    "htu",
+    "aksz"
+   ]
+  },
+  {
+   "error": 0.03193322643969251,
+   "groups": [
+    "lrw",
+    "egmz",
+    "aks",
+    "htu",
+    "fipvy",
+    "bnqx",
+    "cdjo"
+   ]
+  },
+  {
+   "error": 0.03194071898461031,
+   "groups": [
+    "lrw",
+    "bnqx",
+    "aks",
+    "fipvyz",
+    "cdjo",
+    "egm",
+    "htu"
+   ]
+  },
+  {
+   "error": 0.03215800278722671,
+   "groups": [
+    "hpt",
+    "ijks",
+    "adf",
+    "bnux",
+    "egm",
+    "qrwyz",
+    "clov"
+   ]
+  },
+  {
+   "error": 0.03215800278722671,
+   "groups": [
+    "ijks",
+    "qrwyz",
+    "hpt",
+    "adf",
+    "bnux",
+    "clov",
+    "egm"
+   ]
+  },
+  {
+   "error": 0.03215800278722671,
+   "groups": [
+    "clov",
+    "qrwyz",
+    "egm",
+    "adf",
+    "bnux",
+    "hpt",
+    "ijks"
+   ]
+  },
+  {
+   "error": 0.032165495332144516,
+   "groups": [
+    "at",
+    "fipvy",
+    "egm",
+    "lqrwz",
+    "dhjo",
+    "ksu",
+    "bcnx"
+   ]
+  },
+  {
+   "error": 0.03218048042198013,
+   "groups": [
+    "bcnx",
+    "lqrwz",
+    "at",
+    "fipvy",
+    "ksu",
+    "egm",
+    "dhjo"
+   ]
+  },
+  {
+   "error": 0.03220295805673355,
+   "groups": [
+    "egmz",
+    "htv",
+    "rwy",
+    "dfip",
+    "bnux",
+    "ajks",
+    "cloq"
+   ]
+  },
+  {
+   "error": 0.03220295805673355,
+   "groups": [
+    "egmz",
+    "htv",
+    "cloq",
+    "dfip",
+    "bnux",
+    "rwy",
+    "ajks"
+   ]
+  },
+  {
+   "error": 0.032217943146569165,
+   "groups": [
+    "dfij",
+    "egm",
+    "cloqz",
+    "aks",
+    "hptv",
+    "rwy",
+    "bnux"
+   ]
+  },
+  {
+   "error": 0.03257758530262389,
+   "groups": [
+    "cfluy",
+    "iks",
+    "bnx",
+    "egm",
+    "aptv",
+    "dho",
+    "jqrwz"
+   ]
+  },
+  {
+   "error": 0.03257758530262389,
+   "groups": [
+    "aptv",
+    "dho",
+    "jqrwz",
+    "bnx",
+    "cfluy",
+    "iks",
+    "egm"
+   ]
+  },
+  {
+   "error": 0.03257758530262389,
+   "groups": [
+    "cfluy",
+    "jqrwz",
+    "bnx",
+    "aptv",
+    "dho",
+    "iks",
+    "egm"
+   ]
+  },
+  {
+   "error": 0.032697466021308796,
+   "groups": [
+    "dho",
+    "cfluy",
+    "iks",
+    "egm",
+    "aptv",
+    "jqrwxz",
+    "bn"
+   ]
+  },
+  {
+   "error": 0.03271994365606222,
+   "groups": [
+    "akt",
+    "efjw",
+    "isz",
+    "cdovx",
+    "hluy",
+    "gmr",
+    "bnpq"
+   ]
+  },
+  {
+   "error": 0.032892272189171776,
+   "groups": [
+    "ptuvy",
+    "nwz",
+    "dfhi",
+    "gmr",
+    "cjlox",
+    "as",
+    "bekq"
+   ]
+  },
+  {
+   "error": 0.03350666087243193,
+   "groups": [
+    "iprz",
+    "bnqx",
+    "egm",
+    "cdjo",
+    "aks",
+    "fluwy",
+    "htv"
+   ]
+  },
+  {
+   "error": 0.03352913850718535,
+   "groups": [
+    "rw",
+    "clo",
+    "egm",
+    "htuvx",
+    "bnz",
+    "dfipqy",
+    "ajks"
+   ]
+  },
+  {
+   "error": 0.03363403413603465,
+   "groups": [
+    "lnw",
+    "dfip",
+    "at",
+    "hjoqvx",
+    "bcry",
+    "egmz",
+    "ksu"
+   ]
+  },
+  {
+   "error": 0.03367149686062368,
+   "groups": [
+    "efw",
+    "gmrx",
+    "cdjo",
+    "apt",
+    "hluy",
+    "bnqvz",
+    "iks"
+   ]
+  },
+  {
+   "error": 0.033986183747171564,
+   "groups": [
+    "kloqz",
+    "fipy",
+    "enw",
+    "gmrx",
+    "acdj",
+    "bsv",
+    "htu"
+   ]
+  },
+  {
+   "error": 0.03493773695173302,
+   "groups": [
+    "grw",
+    "oqtv",
+    "def",
+    "cily",
+    "bnpux",
+    "hjs",
+    "akmz"
+   ]
+  }
+ ]
+}

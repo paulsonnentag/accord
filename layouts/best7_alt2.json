@@ -1,0 +1,14 @@
+{
+  "name": "best7_alt2",
+  "presses": {
+    "I": "aht",
+    "M": "egmx",
+    "R": "fipvyz",
+    "P": "cdo",
+    "I+M": "bln",
+    "M+R": "ksu",
+    "R+P": "jqrw"
+  },
+  "note": "runner-up of the 7-group search",
+  "dev_word_accuracy_bigram": 0.98682
+}

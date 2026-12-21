@@ -1,0 +1,554 @@
+{
+ "letter_freq": {
+  "i": 0.07382860579509759,
+  "r": 0.05667002259725443,
+  "e": 0.11754670172950807,
+  "a": 0.0793135623326027,
+  "l": 0.0423702205627645,
+  "y": 0.026068652611066317,
+  "k": 0.01069485451819794,
+  "d": 0.036241986671599835,
+  "o": 0.08309480675883438,
+  "f": 0.020236998471405556,
+  "t": 0.09279349529260718,
+  "h": 0.05072398183375319,
+  "n": 0.06818798910968586,
+  "m": 0.026044772929285188,
+  "v": 0.010780349675192107,
+  "s": 0.0621555687565319,
+  "c": 0.026264996661266714,
+  "u": 0.03268568295152867,
+  "w": 0.021259107813815133,
+  "p": 0.01904065589525959,
+  "b": 0.015362890090079467,
+  "g": 0.022934223269128435,
+  "x": 0.0018767661014650627,
+  "j": 0.0021612586066353085,
+  "z": 0.0008691024924786373,
+  "q": 0.0007927464729562604
+ },
+ "dev_tokens": 335325,
+ "dev_oov": 3336,
+ "layouts": [
+  {
+   "name": "previous",
+   "note": "layout from the earlier short optimisation run",
+   "presses": {
+    "I": "egm",
+    "M": "biks",
+    "R": "cloqx",
+    "P": "htv",
+    "I+M": "adfj",
+    "M+R": "nuw",
+    "R+P": "pryz"
+   },
+   "unigram_known": 0.96268,
+   "bigram_known": 0.98545,
+   "bigram_all": 0.97565,
+   "load": {
+    "I": 0.1665,
+    "M": 0.162,
+    "R": 0.1544,
+    "P": 0.1543,
+    "I+M": 0.138,
+    "M+R": 0.1221,
+    "R+P": 0.1026
+   },
+   "single_press_share": 0.6372,
+   "effort": 1.2417,
+   "confusions": [
+    [
+     "hate",
+     "have",
+     68
+    ],
+    [
+     "im",
+     "be",
+     58
+    ],
+    [
+     "she",
+     "ive",
+     53
+    ],
+    [
+     "ive",
+     "she",
+     50
+    ],
+    [
+     "be",
+     "im",
+     47
+    ],
+    [
+     "mr",
+     "my",
+     46
+    ],
+    [
+     "rape",
+     "rare",
+     41
+    ],
+    [
+     "seen",
+     "been",
+     34
+    ],
+    [
+     "wow",
+     "now",
+     33
+    ],
+    [
+     "harry",
+     "happy",
+     28
+    ],
+    [
+     "sad",
+     "bad",
+     25
+    ],
+    [
+     "cut",
+     "out",
+     25
+    ],
+    [
+     "met",
+     "get",
+     24
+    ],
+    [
+     "bbc",
+     "six",
+     23
+    ],
+    [
+     "sand",
+     "band",
+     23
+    ]
+   ]
+  },
+  {
+   "name": "best7",
+   "note": "best of the 7-group search",
+   "presses": {
+    "I": "ipt",
+    "M": "efjqvwx",
+    "R": "aks",
+    "P": "cdo",
+    "I+M": "hlyz",
+    "M+R": "bnu",
+    "R+P": "gmr"
+   },
+   "unigram_known": 0.96671,
+   "bigram_known": 0.98714,
+   "bigram_all": 0.97732,
+   "load": {
+    "I": 0.1857,
+    "M": 0.1747,
+    "R": 0.1522,
+    "P": 0.1456,
+    "I+M": 0.12,
+    "M+R": 0.1162,
+    "R+P": 0.1056
+   },
+   "single_press_share": 0.6582,
+   "effort": 1.2335,
+   "confusions": [
+    [
+     "id",
+     "to",
+     69
+    ],
+    [
+     "dr",
+     "or",
+     33
+    ],
+    [
+     "long",
+     "your",
+     32
+    ],
+    [
+     "met",
+     "get",
+     24
+    ],
+    [
+     "yes",
+     "hes",
+     24
+    ],
+    [
+     "cathy",
+     "daily",
+     23
+    ],
+    [
+     "cut",
+     "out",
+     22
+    ],
+    [
+     "rape",
+     "rate",
+     21
+    ],
+    [
+     "to",
+     "id",
+     20
+    ],
+    [
+     "s",
+     "a",
+     16
+    ],
+    [
+     "sex",
+     "see",
+     16
+    ],
+    [
+     "uk",
+     "us",
+     16
+    ],
+    [
+     "live",
+     "life",
+     15
+    ],
+    [
+     "n",
+     "b",
+     14
+    ],
+    [
+     "au",
+     "an",
+     14
+    ]
+   ]
+  },
+  {
+   "name": "best7_alt2",
+   "note": "runner-up of the 7-group search",
+   "presses": {
+    "I": "aht",
+    "M": "egmx",
+    "R": "fipvyz",
+    "P": "cdo",
+    "I+M": "bln",
+    "M+R": "ksu",
+    "R+P": "jqrw"
+   },
+   "unigram_known": 0.96582,
+   "bigram_known": 0.98682,
+   "bigram_all": 0.977,
+   "load": {
+    "I": 0.2228,
+    "M": 0.1684,
+    "R": 0.1508,
+    "P": 0.1456,
+    "I+M": 0.1259,
+    "M+R": 0.1055,
+    "R+P": 0.0809
+   },
+   "single_press_share": 0.6876,
+   "effort": 1.2109,
+   "confusions": [
+    [
+     "dr",
+     "or",
+     33
+    ],
+    [
+     "book",
+     "look",
+     31
+    ],
+    [
+     "haha",
+     "that",
+     27
+    ],
+    [
+     "cut",
+     "out",
+     25
+    ],
+    [
+     "met",
+     "get",
+     24
+    ],
+    [
+     "look",
+     "book",
+     21
+    ],
+    [
+     "howl",
+     "town",
+     21
+    ],
+    [
+     "rita",
+     "with",
+     21
+    ],
+    [
+     "ya",
+     "it",
+     19
+    ],
+    [
+     "wynn",
+     "will",
+     19
+    ],
+    [
+     "phil",
+     "pain",
+     18
+    ],
+    [
+     "n",
+     "l",
+     17
+    ],
+    [
+     "four",
+     "your",
+     17
+    ],
+    [
+     "sex",
+     "see",
+     16
+    ],
+    [
+     "uk",
+     "us",
+     16
+    ]
+   ]
+  },
+  {
+   "name": "best7_alt3",
+   "note": "runner-up of the 7-group search",
+   "presses": {
+    "I": "hqtu",
+    "M": "cejvx",
+    "R": "isw",
+    "P": "afpy",
+    "I+M": "kloz",
+    "M+R": "bdn",
+    "R+P": "gmr"
+   },
+   "unigram_known": 0.96093,
+   "bigram_known": 0.98701,
+   "bigram_all": 0.97719,
+   "load": {
+    "I": 0.177,
+    "M": 0.1586,
+    "R": 0.1572,
+    "P": 0.1447,
+    "I+M": 0.137,
+    "M+R": 0.1198,
+    "R+P": 0.1056
+   },
+   "single_press_share": 0.6375,
+   "effort": 1.2404,
+   "confusions": [
+    [
+     "no",
+     "do",
+     57
+    ],
+    [
+     "do",
+     "no",
+     39
+    ],
+    [
+     "mean",
+     "read",
+     33
+    ],
+    [
+     "saw",
+     "was",
+     30
+    ],
+    [
+     "met",
+     "get",
+     24
+    ],
+    [
+     "add",
+     "and",
+     23
+    ],
+    [
+     "id",
+     "in",
+     22
+    ],
+    [
+     "wynn",
+     "sand",
+     19
+    ],
+    [
+     "read",
+     "mean",
+     18
+    ],
+    [
+     "st",
+     "it",
+     17
+    ],
+    [
+     "spawn",
+     "spain",
+     16
+    ],
+    [
+     "four",
+     "your",
+     16
+    ],
+    [
+     "sex",
+     "see",
+     16
+    ],
+    [
+     "need",
+     "been",
+     16
+    ],
+    [
+     "franz",
+     "frank",
+     16
+    ]
+   ]
+  },
+  {
+   "name": "alpha7",
+   "note": "best alphabetical 7-group layout (easy to learn)",
+   "presses": {
+    "I": "efgh",
+    "M": "nop",
+    "R": "abcd",
+    "P": "ijklm",
+    "I+M": "qrs",
+    "M+R": "uvwxyz",
+    "R+P": "t"
+   },
+   "unigram_known": 0.94244,
+   "bigram_known": 0.98083,
+   "bigram_all": 0.97108,
+   "load": {
+    "I": 0.2114,
+    "M": 0.1703,
+    "R": 0.1572,
+    "P": 0.1551,
+    "I+M": 0.1196,
+    "M+R": 0.0935,
+    "R+P": 0.0928
+   },
+   "single_press_share": 0.694,
+   "effort": 1.2175,
+   "confusions": [
+    [
+     "mr",
+     "is",
+     114
+    ],
+    [
+     "no",
+     "on",
+     96
+    ],
+    [
+     "l",
+     "i",
+     92
+    ],
+    [
+     "must",
+     "just",
+     55
+    ],
+    [
+     "on",
+     "no",
+     47
+    ],
+    [
+     "these",
+     "there",
+     44
+    ],
+    [
+     "if",
+     "me",
+     39
+    ],
+    [
+     "move",
+     "love",
+     39
+    ],
+    [
+     "just",
+     "must",
+     37
+    ],
+    [
+     "food",
+     "good",
+     37
+    ],
+    [
+     "wow",
+     "you",
+     35
+    ],
+    [
+     "me",
+     "if",
+     35
+    ],
+    [
+     "put",
+     "out",
+     33
+    ],
+    [
+     "dr",
+     "as",
+     32
+    ],
+    [
+     "bar",
+     "car",
+     30
+    ]
+   ]
+  }
+ ]
+}

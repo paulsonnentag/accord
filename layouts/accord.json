@@ -1,0 +1,14 @@
+{
+  "name": "accord",
+  "presses": {
+    "I": "aht",
+    "M": "egmx",
+    "R": "fipvyz",
+    "P": "cdo",
+    "I+M": "bln",
+    "M+R": "ksu",
+    "R+P": "jqrw"
+  },
+  "note": "chosen layout: ties with best7 on accuracy (n-gram), less load on weak presses",
+  "dev_word_accuracy_bigram": 0.98682
+}

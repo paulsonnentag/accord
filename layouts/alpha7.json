@@ -1,0 +1,14 @@
+{
+  "name": "alpha7",
+  "presses": {
+    "I": "efgh",
+    "M": "nop",
+    "R": "abcd",
+    "P": "ijklm",
+    "I+M": "qrs",
+    "M+R": "uvwxyz",
+    "R+P": "t"
+  },
+  "note": "best alphabetical 7-group layout (easy to learn)",
+  "dev_word_accuracy_bigram": 0.98083
+}

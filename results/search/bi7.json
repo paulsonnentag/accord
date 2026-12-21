@@ -1,0 +1,103 @@
+{
+ "groups": 7,
+ "kind": "bigram",
+ "steps": 4000,
+ "results": [
+  {
+   "error": 0.012235325850778475,
+   "groups": [
+    "ipt",
+    "bnu",
+    "gmr",
+    "aks",
+    "efjqvwx",
+    "hlyz",
+    "cdo"
+   ]
+  },
+  {
+   "error": 0.012385176749134611,
+   "groups": [
+    "aht",
+    "fipvyz",
+    "jqrw",
+    "cdo",
+    "egmx",
+    "ksu",
+    "bln"
+   ]
+  },
+  {
+   "error": 0.012385176749134611,
+   "groups": [
+    "kloz",
+    "hqtu",
+    "isw",
+    "gmr",
+    "bdn",
+    "afpy",
+    "cejvx"
+   ]
+  },
+  {
+   "error": 0.012422639473723645,
+   "groups": [
+    "qsuwz",
+    "fijpy",
+    "gmr",
+    "klo",
+    "acd",
+    "htvx",
+    "ben"
+   ]
+  },
+  {
+   "error": 0.012512550012737326,
+   "groups": [
+    "cloz",
+    "mr",
+    "jksuw",
+    "htx",
+    "ben",
+    "gipvy",
+    "adfq"
+   ]
+  },
+  {
+   "error": 0.012632430731422235,
+   "groups": [
+    "fipyz",
+    "bhn",
+    "aks",
+    "lqtu",
+    "emx",
+    "cdov",
+    "gjrw"
+   ]
+  },
+  {
+   "error": 0.01271484872551811,
+   "groups": [
+    "rwz",
+    "blnx",
+    "aks",
+    "fipvy",
+    "cdjo",
+    "egmq",
+    "htu"
+   ]
+  },
+  {
+   "error": 0.012939625073052312,
+   "groups": [
+    "cdo",
+    "at",
+    "mr",
+    "benq",
+    "ksuwz",
+    "ghpvx",
+    "fijly"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "best7",
+  "presses": {
+    "I": "ipt",
+    "M": "efjqvwx",
+    "R": "aks",
+    "P": "cdo",
+    "I+M": "hlyz",
+    "M+R": "bnu",
+    "R+P": "gmr"
+  },
+  "note": "best of the 7-group search",
+  "dev_word_accuracy_bigram": 0.98714
+}
