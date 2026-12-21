@@ -381,12 +381,20 @@ function show(view) {
 }
 document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => show(b.dataset.view)));
 
+async function getJSON(url) {
+  const r = await fetch(url + "?v=" + (window.TRAINER_VERSION || ""), { cache: "no-cache" });
+  if (!r.ok) throw new Error(url + ": " + r.status);
+  return r.json();
+}
 async function init() {
-  LAYOUT = await (await fetch("layout.json")).json();
+  LAYOUT = await getJSON("layout.json");
   for (const [run, letters] of Object.entries(LAYOUT.letters)) { RUN_LETTERS[run] = letters; for (const c of letters) LETTER_RUN[c] = run; }
-  WORDS = (await (await fetch("words.json")).json()).words;
-  SENTENCES = (await (await fetch("sentences.json")).json()).sentences.filter((s) => s.length <= 60);
+  WORDS = (await getJSON("words.json")).words;
+  SENTENCES = (await getJSON("sentences.json")).sentences.filter((s) => s.length <= 60);
   buildPads();
   show("train");
 }
-init();
+init().catch((e) => {
+  $("#view-train").innerHTML = "";
+  $("#view-train").append(el("p", {}, "The trainer could not load: " + e.message), el("button", { onclick: () => location.reload() }, "Reload"));
+});
