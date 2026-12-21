@@ -99,6 +99,7 @@ window.addEventListener("blur", () => { rec.down.clear(); padState(); });
 function buildPads() {
   const box = $("#pads");
   box.innerHTML = "";
+  box.append(el("div", { id: "pad-hint", class: "pad-hint hidden" }));
   for (const f of FINGERS) {
     const p = el("div", { class: "pad", "data-f": f }, { I: "index", M: "middle", R: "ring", P: "pinky" }[f]);
     const active = new Set();
@@ -110,16 +111,33 @@ function buildPads() {
   }
   layoutPads();
 }
+const usePads = () => S().input === "touch";
+const typingNow = () => screen === "typing" && session && !session.done && !$("#view-train").classList.contains("hidden");
 function layoutPads() {
-  const s = S(), touch = s.input === "touch", box = $("#pads");
-  box.classList.toggle("hidden", !touch);
-  if (!touch) return;
-  const w = Math.min(s.padW, innerWidth * 0.6), h = s.padH, g = s.padGap;
+  const s = S(), box = $("#pads");
+  // the pads appear only while a practice text is being typed
+  box.classList.toggle("hidden", !(usePads() && typingNow()));
+  if (!usePads()) return;
+  const g = s.padGap, w = Math.min(s.padW, innerWidth * 0.6), h = Math.min(s.padH, (innerHeight * 0.62 - 5 * g) / 4);
   box.style.height = 4 * h + 5 * g + "px";
   // right hand: fingertips on the left edge of the phone (and vice versa)
   const left = s.hand === "right";
-  [...box.children].forEach((p, i) => Object.assign(p.style, {
+  box.querySelectorAll(".pad").forEach((p, i) => Object.assign(p.style, {
     width: w + "px", height: h + "px", top: g + i * (h + g) + "px", left: left ? g + "px" : "", right: left ? "" : g + "px" }));
+  // after a mistake: light the pads to press and show their letters right beside them
+  const hint = session && session.help;
+  const m = hint ? runMask(hint.run) : 0;
+  box.querySelectorAll(".pad").forEach((p) => p.classList.toggle("hint", !!(m & FBIT[p.dataset.f])));
+  const lab = $("#pad-hint");
+  lab.classList.toggle("hidden", !hint);
+  if (hint) {
+    const idx = FINGERS.filter((f) => m & FBIT[f]).map((f) => FINGERS.indexOf(f));
+    const mid = g + ((idx[0] + idx[idx.length - 1]) / 2) * (h + g) + h / 2;
+    lab.innerHTML = "";
+    const letter = hint.ch.toLowerCase();
+    [...RUN_LETTERS[hint.run]].forEach((c, i) => lab.append(i ? " " : "", c === letter ? el("b", {}, c) : c));
+    Object.assign(lab.style, { top: mid + "px", left: left ? w + 2 * g + 8 + "px" : "", right: left ? "" : w + 2 * g + 8 + "px" });
+  }
 }
 window.addEventListener("resize", layoutPads);
 // no zooming: iOS ignores user-scalable=no, so block double-tap and pinch gestures
@@ -127,7 +145,7 @@ let lastTouchEnd = 0;
 document.addEventListener("touchend", (e) => { const t = Date.now(); if (t - lastTouchEnd < 350) e.preventDefault(); lastTouchEnd = t; }, { passive: false });
 document.addEventListener("dblclick", (e) => e.preventDefault(), { passive: false });
 document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
-function padState() { document.querySelectorAll(".pad").forEach((p) => p.classList.toggle("on", rec.down.has(p.dataset.f))); }
+function padState() { document.querySelectorAll(".pad[data-f]").forEach((p) => p.classList.toggle("on", rec.down.has(p.dataset.f))); }
 function buzz(err) { if (navigator.vibrate) navigator.vibrate(err ? [30, 40, 30] : 6); }
 
 // ------------------------------------------------------------------ practice text
@@ -247,6 +265,7 @@ function levelName(lv) { return lv >= SENTENCE_LEVEL ? "Sentences" : LEVELS[lv].
 function renderTrain() {
   const v = $("#view-train");
   v.innerHTML = "";
+  queueMicrotask(layoutPads);
   const bar = el("div", { class: "levels" });
   for (let lv = 0; lv <= SENTENCE_LEVEL; lv++) {
     const b = el("button", { class: (store.passed.includes(lv) ? "passed " : "") + (lv === store.level ? "current" : ""), title: levelName(lv), onclick: () => startLevel(lv) },
@@ -254,7 +273,7 @@ function renderTrain() {
     if (!unlocked(lv)) b.disabled = true;
     bar.append(b);
   }
-  v.append(bar);
+  if (screen !== "typing" || !session || session.done) v.append(bar);
 
   if (screen === "intro" || !session) {
     const lv = store.level;
@@ -272,14 +291,11 @@ function renderTrain() {
   }
 
   const s = session;
-  const min = s.started ? (performance.now() - s.started) / 60000 : 0;
-  v.append(el("div", { class: "status" },
-    el("span", {}, `Level ${s.level >= SENTENCE_LEVEL ? "Sentences" : s.level + 1}`),
-    el("span", {}, s.n ? `${pct(s.ok / s.n)}${min > 0.05 ? " · " + Math.round(s.pos / 5 / min) + " wpm" : ""}` : "")));
-  // the press is shown only after a mistake, above the text so it stays visible
-  const help = el("div", { class: "help" });
-  if (s.help) help.append(dots(s.help.run), groupLine(s.help.run, s.help.ch.toLowerCase()));
-  v.append(help);
+  if (s.help && !usePads()) {
+    const help = el("div", { class: "help" });
+    help.append(dots(s.help.run), groupLine(s.help.run, s.help.ch.toLowerCase()));
+    v.append(help);
+  }
   const target = el("div", { class: "target" });
   let word = null;
   s.tokens.forEach((t, i) => {
@@ -375,7 +391,7 @@ function show(view) {
   document.querySelectorAll(".view").forEach((x) => x.classList.add("hidden"));
   $("#view-" + view).classList.remove("hidden");
   document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
-  if (view === "train") renderTrain();
+  if (view === "train") renderTrain(); else layoutPads();
   if (view === "stats") renderStats();
   if (view === "settings") renderSettings();
 }
