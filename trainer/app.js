@@ -198,6 +198,7 @@ function startTyping() {
     return run ? { ch, run, state: null } : { ch, skip: true };
   });
   session = { level: store.level, tokens, pos: 0, n: 0, ok: 0, started: 0, help: null, done: false, missed: {} };
+  lastShift = 0;
   skip();
   screen = "typing";
   renderTrain();
@@ -262,6 +263,7 @@ function groupLine(run, letter) {
 }
 function levelName(lv) { return lv >= SENTENCE_LEVEL ? "Sentences" : LEVELS[lv].split("").join(" "); }
 
+let lastShift = 0;
 function renderTrain() {
   const v = $("#view-train");
   v.innerHTML = "";
@@ -296,15 +298,25 @@ function renderTrain() {
     help.append(dots(s.help.run), groupLine(s.help.run, s.help.ch.toLowerCase()));
     v.append(help);
   }
-  const target = el("div", { class: "target" });
-  let word = null;
+  const track = el("div", { class: "track" });
+  let cur = null;
   s.tokens.forEach((t, i) => {
     const cls = t.skip ? "skip" : i === s.pos && !s.done ? "cur" : i < s.pos ? (t.state === "err" ? "err" : "ok") : "";
-    if (t.ch === " ") { word = null; target.append(el("span", { class: "skip" }, " ")); return; }
-    if (!word) { word = el("span", { class: "word" }); target.append(word); }
-    word.append(el("span", { class: cls }, t.ch));
+    const sp = el("span", { class: cls }, t.ch);
+    if (i === Math.min(s.pos, s.tokens.length - 1)) cur = sp;
+    track.append(sp);
   });
+  const target = el("div", { class: "target" }, track);
   v.append(target);
+  // One line that scrolls: keep the current letter at a fixed spot.
+  track.style.transform = `translateX(${lastShift}px)`;
+  requestAnimationFrame(() => {
+    if (!cur) return;
+    const shift = Math.round(target.clientWidth * 0.3 - cur.offsetLeft - cur.offsetWidth / 2);
+    lastShift = Math.min(0, shift);
+    track.style.transition = "transform .12s ease-out";
+    track.style.transform = `translateX(${lastShift}px)`;
+  });
 
   if (s.done) {
     const r = s.result, next = r.passed && s.level < SENTENCE_LEVEL;

@@ -35,8 +35,8 @@ h2 { font-size: 15px; margin: 20px 0 8px; }
 .intro { border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
 .intro .new { display: flex; flex-wrap: wrap; gap: 18px; margin: 10px 0 14px; }
 .intro .new div { display: flex; align-items: center; gap: 8px; font-size: 22px; font-family: ui-monospace, Menlo, monospace; }
-.target { font: 28px/1.7 ui-monospace, "SF Mono", Menlo, monospace; margin: 4px 0 10px; }
-.target .word { white-space: nowrap; }
+.target { font: 28px/1.7 ui-monospace, "SF Mono", Menlo, monospace; margin: 4px 0 10px; overflow: hidden; white-space: pre; }
+.target .track { display: inline-block; }
 @media (max-width: 500px) { .target { font-size: 22px; } main { padding: 10px; } }
 .target span { border-bottom: 3px solid transparent; }
 .target .cur { border-bottom-color: var(--accent); }
