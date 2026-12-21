@@ -13,6 +13,9 @@ const LETTER_ORDER = ["eta", "oin", "srh", "ldc", "umf", "gypw", "bvk", "jxqz"];
 const MARK_TAPS = { " ": 1, ". ": 2, "! ": 3, "? ": 4 };
 const TAP_MARK = { 1: " ", 2: ". ", 3: "! ", 4: "? " };
 const STORE_KEY = "stochord-trainer-v1";
+// Letters only for now: no thumb (spaces are skipped, punctuation is shown but
+// not typed, no digits). Set to true to bring back the thumb lessons.
+const THUMB = false;
 const $ = (s) => document.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -131,7 +134,7 @@ function keyFinger(e) {
   if (S().input === "controller") return KEYMAP.controller[e.code] || null;
   return KEYMAP[S().hand][e.code] || KEYMAP.controller[e.code] || null;
 }
-function isThumbKey(e) { return e.code === "Space" || e.code === "F17"; }
+function isThumbKey(e) { return THUMB && (e.code === "Space" || e.code === "F17"); }
 document.addEventListener("keydown", (e) => {
   if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
   const f = keyFinger(e);
@@ -181,6 +184,7 @@ function layoutPads() {
     Object.assign(p.style, { width: w + "px", height: h + "px", top: top + i * (h + s.padGap) + "px",
       left: left ? "0px" : "", right: left ? "" : "0px" });
   });
+  $("#thumb-pad").classList.toggle("hidden", !THUMB);
   const tp = $("#thumb-pad"), ts = Math.min(s.thumbSize, W * 0.45, H * 0.6);
   Object.assign(tp.style, { width: ts + "px", height: ts + "px",
     top: Math.max(0, Math.min(H - ts, (H - ts) * s.thumbPos / 100)) + "px",
@@ -198,7 +202,8 @@ function tokenize(text, opts = {}) {
   const toks = [];
   for (let i = 0; i < text.length; i++) {
     const c = text[i], lc = c.toLowerCase();
-    if (LETTER_RUN[lc]) toks.push({ kind: "letter", ch: c, run: LETTER_RUN[lc] });
+    if (LETTER_RUN[lc]) { toks.push({ kind: "letter", ch: c, run: LETTER_RUN[lc] }); continue; }
+    if (!THUMB) { toks.push(c === " " ? { kind: "gap", ch: " " } : { kind: "free", ch: c }); continue; }
     else if (/\d/.test(c)) toks.push({ kind: "digit", ch: c, run: DIGIT_RUN[c] });
     else if (".!?".includes(c)) {
       const sp = text[i + 1] === " ";
@@ -323,7 +328,8 @@ class Exercise {
     const prev = this.pos;
     this.pos++;
     this.skip();
-    if (!this.def.noSpaces && (this.tok == null || this.tok.kind === "mark" || this.tok.kind === "next" || this.tokens[prev].kind === "mark")) this.decodeWords();
+    const crossedGap = this.tokens.slice(prev + 1, this.pos).some((t) => t.kind === "gap");
+    if (!this.def.noSpaces && (this.tok == null || this.tok.kind === "mark" || this.tok.kind === "next" || this.tokens[prev].kind === "mark" || crossedGap)) this.decodeWords();
     if (this.tokens[prev].kind !== "mark") showError("");
     render();
     if (this.pos >= this.tokens.length) this.finish();
@@ -509,7 +515,7 @@ function collisionDrill(n = 8) {
     const [, w, k] = pick(pairs);
     for (const c of w) tokens.push({ kind: "letter", ch: c, run: LETTER_RUN[c] });
     tokens.push({ kind: "next", ch: "↻".repeat(k), count: k, left: k });
-    if (i < n - 1) tokens.push({ kind: "mark", ch: " ", taps: 1 });
+    if (i < n - 1) tokens.push(THUMB ? { kind: "mark", ch: " ", taps: 1 } : { kind: "gap", ch: " " });
   }
   return tokens;
 }
@@ -543,27 +549,28 @@ function curriculum() {
       },
       pass: pass(0.95), goal: "95%",
     })) });
-  st.push({ title: "3. Words", info: "Fluent press sequences for the 200 most common words. The decoded word is shown.", lessons:
+  st.push({ title: "3. Words", info: "Fluent press sequences for the 200 most common words. The decoded word is shown" + (THUMB ? "." : "; spaces are skipped for you."), lessons:
     [0, 1, 2, 3].map((q) => ({ id: "w-" + q, title: `Words ${q * 50 + 1}–${q * 50 + 50}`,
       make: () => ({ text: wordDrill(top.slice(q * 50, q * 50 + 50), 14) }), pass: pass(0.95, { wpm: 15 }), goal: "95%, 15 wpm" })) });
-  st.push({ title: "4. Thumb", info: "Space between words; 2 / 3 / 4 taps for . ! ?", lessons: [
+  if (THUMB) st.push({ title: "4. Thumb", info: "Space between words; 2 / 3 / 4 taps for . ! ?", lessons: [
     { id: "t-space", title: "Spaces", make: () => ({ text: wordDrill(top.slice(0, 100), 14) }), pass: (r) => r.thumbAcc >= 0.95, goal: "95% on thumb marks" },
     { id: "t-marks", title: "Sentence ends", make: () => ({ text: sentences(SENT.marks.filter((s) => s.length < 40).concat(SENT.sentences.filter((s) => s.length < 35)), 4) }), pass: (r) => r.thumbAcc >= 0.95, goal: "95% on thumb marks" },
   ] });
-  st.push({ title: "5. Corrections", info: "Word pairs that share presses: type the word, then I+M+R until it is right. Squeeze = backspace.", lessons: [
+  st.push({ title: "5. Corrections", info: "Word pairs that share presses: type the word, then I+M+R (next candidate) until it is right.", lessons: [
     { id: "c-next", title: "Next candidate", make: () => ({ tokens: collisionDrill(8), forceWordList: true }), pass: (r) => r.acc >= 0.9 && (r.fixAcc == null || r.fixAcc >= 0.95), goal: "fix each mis-guess with the right number of presses" },
   ] });
-  st.push({ title: "6. Sentences", info: "Whole sentences. The network adds commas and capitals.", lessons:
+  st.push({ title: "6. Sentences", info: THUMB ? "Whole sentences. The network adds commas and capitals." : "Whole sentences, letters only: spaces and punctuation are skipped for you.", lessons:
     [0, 1, 2].map((q) => ({ id: "s-" + q, title: ["Short", "Medium", "Long"][q],
       make: () => ({ text: sentences(SENT.sentences.filter((s) => (q === 0 ? s.length < 30 : q === 1 ? s.length < 50 : s.length >= 40)), 3) }),
       pass: pass(0.95, { wpm: 20 }), goal: "95%, 20 wpm" })) });
-  st.push({ title: "7. Digits", info: "Hold the thumb and press a run: I=1 M=2 R=3 P=4 I+M=5 M+R=6 R+P=7 I+M+R=8 M+R+P=9 squeeze=0.", lessons: [
+  if (THUMB) st.push({ title: "7. Digits", info: "Hold the thumb and press a run: I=1 M=2 R=3 P=4 I+M=5 M+R=6 R+P=7 I+M+R=8 M+R+P=9 squeeze=0.", lessons: [
     { id: "d-drill", title: "Numbers", make: () => ({ text: digitDrill(8) }), pass: pass(0.95), goal: "95%" },
     { id: "d-sent", title: "In sentences", make: () => ({ text: sentences(SENT.digits, 3) }), pass: pass(0.95), goal: "95%" },
   ] });
-  st.push({ title: "8. Free typing", info: "Your own text, decoded live. Timed tests and weak-press review are under Practice.", lessons: [
+  if (THUMB) st.push({ title: "8. Free typing", info: "Your own text, decoded live. Timed tests and weak-press review are under Practice.", lessons: [
     { id: "f-free", title: "Free text", make: () => ({ tokens: [], free: true }), goal: "no target" },
   ] });
+  st.forEach((x, i) => { x.title = `${i + 1}. ${x.title.replace(/^\d+\. /, "")}`; });
   return st;
 }
 let STAGES = [];
@@ -628,7 +635,7 @@ function renderPractice() {
     { kind: "timed3", title: "Timed test · 3 min", info: "Sentences for three minutes.", make: () => ({ text: sentences(SENT.sentences, 30), seconds: 180 }) },
     { kind: "collide", title: "Collision drill", info: "Word pairs that share presses.", make: () => ({ tokens: collisionDrill(10), forceWordList: true }) },
     { kind: "free", title: "Free text", info: "Type anything; decoded live.", make: () => ({ tokens: [], free: true }) },
-  ];
+  ].filter((it) => THUMB || it.kind !== "free");
   for (const it of items) {
     v.append(el("div", { class: "stage" }, el("h3", {}, it.title), el("div", { class: "muted" }, it.info),
       el("button", { class: "primary", style: "margin-top:6px", onclick: () => startPractice(it) }, "Start")));
@@ -811,9 +818,8 @@ function renderSettings() {
     row("Pad height (px)", range("padH", 40, 160)),
     row("Pad gap (px)", range("padGap", 0, 30)),
     row("Pad position (%)", range("padPos", 0, 100)),
-    row("Thumb pad size (px)", range("thumbSize", 70, 300)),
-    row("Thumb pad position (%)", range("thumbPos", 0, 100)),
-    row("Input mode", sel("input", [["touch", "touch pads"], ["keyboard", "computer keyboard (J K L ; or F D S A, Space)"], ["controller", "controller (F13–F16 fingers, F17 thumb)"]])),
+    ...(THUMB ? [row("Thumb pad size (px)", range("thumbSize", 70, 300)), row("Thumb pad position (%)", range("thumbPos", 0, 100))] : []),
+    row("Input mode", sel("input", [["touch", "touch pads"], ["keyboard", THUMB ? "computer keyboard (J K L ; or F D S A, Space)" : "computer keyboard (J K L ; or F D S A)"], ["controller", THUMB ? "controller (F13–F16 fingers, F17 thumb)" : "controller (F13–F16)"]])),
     row("Finger picture", sel("fingerPicture", [["new3", "new letters (first 3)"], ["newerr", "new letters + after a mistake"], ["err", "only after a mistake"], ["always", "always"], ["never", "never"]])),
     row("Light up pads", sel("lightPads", [[false, "off"], [true, "on"]])),
     row("Stop on mistakes", sel("stopOnError", [[true, "on"], [false, "off"]])),
@@ -826,7 +832,7 @@ function renderSettings() {
   };
   v.append(row("Reset progress", confirmBtn("Reset progress", () => { store.passed = []; store.bests = {}; save(); })),
     row("Clear stats", confirmBtn("Clear stats", () => { Object.assign(store, { sessions: [], letters: {}, presses: {}, confusion: {}, log: [] }); save(); })));
-  v.append(el("p", { class: "muted" }, "Keyboard: right hand J K L ; = index middle ring pinky, left hand F D S A; Space = thumb. Press keys together for pairs; a press counts when all keys are released."));
+  v.append(el("p", { class: "muted" }, "Keyboard: right hand J K L ; = index middle ring pinky, left hand F D S A" + (THUMB ? "; Space = thumb" : "") + ". Press keys together for pairs; a press counts when all keys are released."));
 }
 
 // ---------------------------------------------------------------- press dispatch
