@@ -244,10 +244,12 @@ Caveats:
 
 With the thumb as a fifth key there are 31 chords, enough for one per letter
 (`layouts/chords26.json`). The thumb alone is space and all five keys are
-backspace. `scripts/search_chords.py` puts the letters, comma, apostrophe and
+backspace. `scripts/search_chords.py` puts the letters, comma, Enter and
 the number key on the other 29, minimising effort × frequency plus a small cost
-for fingers that two consecutive chords share. Nine of twelve restarts found
-the same layout; the other three were within 0.1% of its cost.
+for fingers that two consecutive chords share. The twelve restarts agree
+within 0.02%. The layout in use is 0.04% above the best one: Enter took over the
+apostrophe's chord by request, and keeping the other chords as they were was
+worth more than that difference. The apostrophe now takes two presses.
 
 | | 7 presses | 26 chords |
 |---|---|---|

@@ -127,11 +127,12 @@ are harder. T is the thumb.
 | **v** M+P | **w** T+I+M+R | **x** T+M+P | **y** I+M+R+P | **z** T+I+M+P | | |
 
 - **Space and sentence ends** are thumb taps, as above.
-- **Comma** I+M+P, **apostrophe** T+I+P, **backspace** all five keys.
+- **Comma** I+M+P, **Enter** T+I+P, **backspace** all five keys.
 - **123** (T+I+M) switches to numbers. The digits are the finger runs from the
   table above, without the thumb. A space ends number mode; before a letter,
   as in *3pm*, press 123 again.
-- **Symbols and Enter** are chords in number mode; see the Sheet tab.
+- **Symbols** are chords in number mode; see the Sheet tab.
+- **Apostrophe:** press 123, then T+I. That takes you straight back to letters.
 - **Capitals:** automatic after a sentence end, otherwise press 123 twice
   before the letter.
 

@@ -4,7 +4,7 @@
 
 Fixed: thumb alone = space, all five keys = backspace.
 Digits (number mode) use the ten chords of neighbouring fingers without the
-thumb, as in the 7-press layout. Comma, apostrophe and the number key must
+thumb, as in the 7-press layout. Comma, Enter and the number key must
 work in number mode too, so they may not use those ten chords.
 Simulated annealing puts the 26 letters and these three keys on the other 29
 chords, minimising
@@ -33,8 +33,8 @@ REUSE = 0.15
 RUNS = ["I", "M", "R", "P", "I+M", "M+R", "R+P", "I+M+R", "M+R+P", "I+M+R+P"]
 SPACE, BACKSPACE = "T", "T+I+M+R+P"
 MIX = {"web": 0.38, "reddit": 0.25, "subs": 0.15, "email": 0.08, "blog": 0.14}
-# number mode, most useful first
-SYMBOLS = ["enter", ".", ":", "-", "/", "(", ")", "@", "%", "$", "€", "+", "&", "=", "*", "#"]
+# number mode, most useful first; the apostrophe goes straight back to letters
+SYMBOLS = ["'", ".", ":", "-", "/", "(", ")", "@", "%", "$", "€", "+", "&", "=", "*", "#"]
 
 
 def mask(chord):
@@ -42,7 +42,7 @@ def mask(chord):
 
 
 def keys_of(text, number="NUM"):
-    """The keys typed for a text (space " ", letters, comma, apostrophe, number key)."""
+    """The keys typed for a text line (space " ", letters, comma, number key, Enter)."""
     out, digits, start = [], False, True
     for i, c in enumerate(text):
         if c.isalpha():
@@ -58,8 +58,11 @@ def keys_of(text, number="NUM"):
                 out.append(number)
             digits, start = True, False
             out.append(None)
-        elif c in ",'":
+        elif c == ",":
             out.append(c)
+        elif c == "'":
+            out += [None] if digits else [number, None]
+            digits = False
         elif c in ".!?":
             out += [" "] * (".!?".index(c) + 2)
             digits, start = False, True
@@ -67,7 +70,7 @@ def keys_of(text, number="NUM"):
             if i and text[i - 1] not in ".!?":
                 out.append(" ")
             digits = False
-    return out
+    return out + ["ENTER"]
 
 
 @njit(cache=True)
@@ -109,7 +112,7 @@ def anneal(uni, big, eff, share, allowed, perm, steps, t0, t1, seed):
 
 
 def main(corpus, out, trainer_out):
-    symbols = [" "] + list(LETTERS) + [",", "'", "NUM"]
+    symbols = [" "] + list(LETTERS) + [",", "ENTER", "NUM"]
     idx = {s: i for i, s in enumerate(symbols)}
     n = len(symbols)
     uni, big, letters_typed = np.zeros(n), np.zeros((n, n)), 0
@@ -138,13 +141,13 @@ def main(corpus, out, trainer_out):
     eff = np.array([effort[c] for c in chords])
     share = np.array([[0.0 if a == b else REUSE * bin(mask(a) & mask(b)).count("1") for b in chords] for a in chords])
     allowed = np.ones((n, n), dtype=np.bool_)
-    for s in (",", "'", "NUM"):
+    for s in (",", "ENTER", "NUM"):
         for j, c in enumerate(chords):
             allowed[idx[s], j] = c not in RUNS
     # start: letters by frequency on the easy chords, the special keys on allowed ones
     free = list(range(1, n))
     start = np.zeros(n, dtype=np.int64)
-    for s in sorted([",", "'", "NUM"], key=lambda s: -uni[idx[s]]):
+    for s in sorted([",", "ENTER", "NUM"], key=lambda s: -uni[idx[s]]):
         j = [j for j in free if allowed[idx[s], j]][-1]
         start[idx[s]] = j
         free.remove(j)
@@ -154,6 +157,16 @@ def main(corpus, out, trainer_out):
     runs.sort(key=lambda r: r[0])
     print("cost of the 12 restarts:", [round(r[0], 5) for r in runs])
     perm = runs[0][1]
+    if os.path.exists(out):   # don't make people relearn chords for nothing
+        old = json.load(open(out))
+        k = old["keys"]
+        now = {**old["letters"], " ": k["space"], ",": k["comma"], "ENTER": k["enter"], "NUM": k["number"]}
+        p = np.array([chords.index(now[s]) for s in symbols])
+        c = anneal(uni, big, eff, share, allowed, p, 0, 1.0, 1.0, 0)[0]
+        print(f"existing layout: {c:.5f}")
+        if c < 1.001 * runs[0][0]:
+            print("kept, it is within 0.1% of the best")
+            perm = p
     chord = {s: chords[perm[idx[s]]] for s in symbols}
 
     lu = np.array([uni[idx[c]] for c in LETTERS])
@@ -163,13 +176,13 @@ def main(corpus, out, trainer_out):
     skip = {c for c in effort if c.replace("T+", "") in ("I+P", "I+R", "I+M+P", "M+P", "I+R+P")}
     hard = float(sum(p for p, c in zip(lu, LETTERS) if chord[c] in skip))
     thumb = float(sum(p for p, c in zip(lu, LETTERS) if "T" in chord[c]))
-    special = {chord[","], chord["'"], chord["NUM"], SPACE, BACKSPACE}
+    special = {chord[","], chord["ENTER"], chord["NUM"], SPACE, BACKSPACE}
     left = sorted((c for c in effort if c not in special and c not in RUNS), key=lambda c: effort[c])
     assert len(left) == len(SYMBOLS)
     res = {
         "name": "chords26",
         "letters": {c: chord[c] for c in LETTERS},
-        "keys": {"space": SPACE, "comma": chord[","], "apostrophe": chord["'"], "number": chord["NUM"], "backspace": BACKSPACE},
+        "keys": {"space": SPACE, "comma": chord[","], "enter": chord["ENTER"], "number": chord["NUM"], "backspace": BACKSPACE},
         "digits": {str((i + 1) % 10): r for i, r in enumerate(RUNS)},
         "symbols": dict(zip(SYMBOLS, left)),
         "thumb_taps": {"1": " ", "2": ". ", "3": "! ", "4": "? "},

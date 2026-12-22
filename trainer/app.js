@@ -185,7 +185,8 @@ function practiceText(level) {
     const item = kind === "Numbers" ? numberItem : symbolItem, words = WORDS.slice(0, 300).filter((w) => w.length <= 4);
     return join(60, () => item() + (Math.random() < 0.4 ? " " + pick(words) : ""));
   }
-  if (kind) return join(110, () => pick(SENTENCES));
+  // in chord mode, some sentences end with a new line
+  if (kind) return join(110, () => pick(SENTENCES) + (chordMode() && Math.random() < 0.5 ? "⏎" : "")).replace(/⏎ /g, "⏎").replace(/⏎$/, "");
   const letters = known(level), fresh = LEVELS[level], set = new Set(letters);
   const pool = [];
   for (const w of WORDS) {
@@ -243,7 +244,11 @@ function chordTokens(text, marks) {
       steps = [...(num ? [K.number] : []), ...(marks && ch !== l && !start ? [K.number, K.number] : []), CHORDS.letters[l]];
       num = start = false;
     } else if (!marks) { /* letters only: the rest is skipped */
-    } else if (i >= 0 && (next === " " || next === undefined)) {
+    } else if (ch === "⏎") {
+      steps = [K.enter];
+      num = afterMark = false;
+      start = true;
+    } else if (i >= 0 && (next === " " || next === "⏎" || next === undefined)) {
       steps = Array(i + 2).fill(K.space);           // thumb taps; they include the space
       num = false;
       start = afterMark = true;
@@ -251,7 +256,10 @@ function chordTokens(text, marks) {
       if (!afterMark) steps = [K.space];
       num = afterMark = false;
     } else if (ch === ",") steps = [K.comma];
-    else if (ch === "'") steps = [K.apostrophe];
+    else if (ch === "'") {                          // goes straight back to letters
+      steps = [...(num ? [] : [K.number]), CHORDS.symbols[ch]];
+      num = false;
+    }
     else if (CHORDS.digits[ch] || CHORDS.symbols[ch]) {
       steps = [...(num ? [] : [K.number]), CHORDS.digits[ch] || CHORDS.symbols[ch]];
       num = true;
@@ -346,10 +354,10 @@ function newPresses(lv) {
   if (!chordMode()) return kind ? [] : [...LEVELS[lv]].map((c) => [c, LETTER_RUN[c]]);
   const K = CHORDS.keys;
   if (!kind) return [...LEVELS[lv]].map((c) => [c, CHORDS.letters[c]]);
-  if (kind === "Marks") return [["space", K.space], [",", K.comma], ["'", K.apostrophe], ["Aa", K.number, "twice"], [".", K.space, "2 taps"], ["!", K.space, "3 taps"], ["?", K.space, "4 taps"]];
+  if (kind === "Marks") return [["space", K.space], [",", K.comma], ["123", K.number], ["'", CHORDS.symbols["'"], "after 123"], ["Aa", K.number, "123 twice"], [".", K.space, "2 taps"], ["!", K.space, "3 taps"], ["?", K.space, "4 taps"]];
   if (kind === "Numbers") return [["123", K.number], ...Object.entries(CHORDS.digits).sort((a, b) => (a[0] === "0") - (b[0] === "0"))];
-  if (kind === "Symbols") return Object.entries(CHORDS.symbols).filter(([c]) => c !== "enter");
-  return [["⌫", K.backspace], ["123", K.number], ["enter", CHORDS.symbols.enter, "after 123"]];
+  if (kind === "Symbols") return Object.entries(CHORDS.symbols).filter(([c]) => c !== "'");
+  return [["⏎", K.enter, "new line"], ["⌫", K.backspace, "delete"]];
 }
 const cards = (list, wide) => el("div", { class: "cards" + (wide ? " wide" : "") }, list.map(([c, run, note]) =>
   el("div", { class: "card" }, el("b", {}, c), dots(run), note ? el("small", {}, note) : null)));
@@ -362,12 +370,12 @@ function renderSheet() {
   v.append(el("p", { class: "muted" }, (chordMode() ? "26 chords. " : "7 presses. ") + "Dots from top to bottom: index, middle, ring, pinky; the bar is the thumb. Press the filled ones together."));
   const zeroLast = (a, b) => (a[0] === "0") - (b[0] === "0");
   if (chordMode()) {
-    const K = CHORDS.keys, sym = Object.entries(CHORDS.symbols);
+    const K = CHORDS.keys, sym = CHORDS.symbols;
     part("Letters", "", Object.entries(CHORDS.letters).sort());
-    part("Space and marks", "", [["␣", K.space, "1 tap"], [".", K.space, "2 taps"], ["!", K.space, "3 taps"], ["?", K.space, "4 taps"], [",", K.comma], ["'", K.apostrophe]]);
-    part("Keys", "", [["⌫", K.backspace, "delete"], ["123", K.number, "numbers"], ["Aa", K.number, "twice: capital"]]);
+    part("Space and marks", "", [["␣", K.space, "1 tap"], [".", K.space, "2 taps"], ["!", K.space, "3 taps"], ["?", K.space, "4 taps"], [",", K.comma], ["'", sym["'"], "after 123"]]);
+    part("Keys", "", [["⏎", K.enter, "new line"], ["⌫", K.backspace, "delete"], ["123", K.number, "numbers"], ["Aa", K.number, "twice: capital"]]);
     part("Numbers", "after 123; a space ends it", Object.entries(CHORDS.digits).sort(zeroLast));
-    part("Symbols", "after 123", sym.map(([c, r]) => (c === "enter" ? ["⏎", r, "new line"] : [c, r])));
+    part("Symbols", "after 123", Object.entries(sym).filter(([c]) => c !== "'"));
   } else {
     part("Letters", "", Object.entries(RUN_LETTERS).map(([r, l]) => [[...l].join(" "), r]), true);
     part("Space and marks", "not in the trainer yet", [["␣", "T", "1 tap"], [".", "T", "2 taps"], ["!", "T", "3 taps"], ["?", "T", "4 taps"]]);
@@ -380,10 +388,10 @@ function renderSheet() {
 const INTRO_TEXT = {
   groups: { Sentences: "All letters. Spaces and punctuation are skipped for you." },
   chords: {
-    Marks: "Sentence marks are thumb taps and include the space. The next word gets its capital by itself; for other capitals, press Aa twice before the letter.",
+    Marks: "Sentence marks are thumb taps and include the space. The next word gets its capital by itself; for other capitals, press 123 twice before the letter. After an apostrophe you are back at letters.",
     Numbers: "Press 123, then the digits. A space ends number mode; before a letter (as in 3pm), press 123 again.",
     Symbols: "Press 123 first, as for digits.",
-    Sentences: "Everything together. The two presses below aren't practised here: deleting, and a new line.",
+    Sentences: "Everything together, now with new lines. Deleting isn't practised here.",
   },
 };
 

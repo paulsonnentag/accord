@@ -31,7 +31,7 @@
   "keys": {
     "space": "T",
     "comma": "I+M+P",
-    "apostrophe": "T+I+P",
+    "enter": "T+I+P",
     "number": "T+I+M",
     "backspace": "T+I+M+R+P"
   },
@@ -48,7 +48,7 @@
     "0": "I+M+R+P"
   },
   "symbols": {
-    "enter": "T+I",
+    "'": "T+I",
     ".": "T+M",
     ":": "T+R",
     "-": "T+P",
