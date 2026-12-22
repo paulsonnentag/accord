@@ -50,3 +50,6 @@ for M in 135m 360m; do
   python3 scripts/evaluate_llm.py --llm $M --ngram "$W/ngram.npz" --data "$W/corpus" \
       --segments 40 --out results/llm_$M.json
 done
+
+# 8. the exact 26-chord layout (also used by the trainer)
+python3 scripts/search_chords.py "$W/corpus" layouts/chords26.json trainer/chords.json

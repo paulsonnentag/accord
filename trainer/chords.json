@@ -1,0 +1,80 @@
+{
+  "name": "chords26",
+  "letters": {
+    "a": "P",
+    "b": "I+R",
+    "c": "M+R+P",
+    "d": "R+P",
+    "e": "I",
+    "f": "T+M+R+P",
+    "g": "T+R+P",
+    "h": "T+R",
+    "i": "T+I",
+    "j": "T+I+R",
+    "k": "I+R+P",
+    "l": "I+M+R",
+    "m": "T+M+R",
+    "n": "I+M",
+    "o": "R",
+    "p": "I+P",
+    "q": "T+I+R+P",
+    "r": "T+M",
+    "s": "M+R",
+    "t": "M",
+    "u": "T+P",
+    "v": "M+P",
+    "w": "T+I+M+R",
+    "x": "T+M+P",
+    "y": "I+M+R+P",
+    "z": "T+I+M+P"
+  },
+  "keys": {
+    "space": "T",
+    "comma": "I+M+P",
+    "apostrophe": "T+I+P",
+    "number": "T+I+M",
+    "backspace": "T+I+M+R+P"
+  },
+  "digits": {
+    "1": "I",
+    "2": "M",
+    "3": "R",
+    "4": "P",
+    "5": "I+M",
+    "6": "M+R",
+    "7": "R+P",
+    "8": "I+M+R",
+    "9": "M+R+P",
+    "0": "I+M+R+P"
+  },
+  "symbols": {
+    "enter": "T+I",
+    ".": "T+M",
+    ":": "T+R",
+    "-": "T+P",
+    "/": "T+M+R",
+    "(": "T+I+M+R",
+    ")": "T+R+P",
+    "@": "T+M+R+P",
+    "%": "I+P",
+    "$": "I+R",
+    "€": "M+P",
+    "+": "I+R+P",
+    "&": "T+I+R",
+    "=": "T+I+M+P",
+    "*": "T+M+P",
+    "#": "T+I+R+P"
+  },
+  "thumb_taps": {
+    "1": " ",
+    "2": ". ",
+    "3": "! ",
+    "4": "? "
+  },
+  "stats": {
+    "mean_letter_effort": 1.52,
+    "share_on_the_7_easiest": 0.541,
+    "share_skipping_a_finger": 0.062,
+    "share_with_thumb": 0.308
+  }
+}

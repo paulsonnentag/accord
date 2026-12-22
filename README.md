@@ -105,9 +105,41 @@ at a time:
   is shown only after a mistake.
 - The Stats page shows your speed, accuracy and your weakest letters.
 
+The **Sheet** tab shows all presses on one page, for the mode you're in. It
+can be printed.
+
 It runs on a phone held like the grip (four touch pads under your fingertips)
 or on a computer keyboard (J K L ; for the right hand, F D S A for the left).
 For now it covers letters only: spaces and punctuation are skipped for you.
+
+### The second mode: 26 chords
+
+The trainer also teaches an exact alternative to the 7 presses: all five keys,
+with **one chord for every letter**. Nothing has to be guessed, so names and
+codes come out exactly as typed, but there is more to learn and the presses
+are harder. T is the thumb.
+
+| | | | | | | |
+|---|---|---|---|---|---|---|
+| **a** P | **b** I+R | **c** M+R+P | **d** R+P | **e** I | **f** T+M+R+P | **g** T+R+P |
+| **h** T+R | **i** T+I | **j** T+I+R | **k** I+R+P | **l** I+M+R | **m** T+M+R | **n** I+M |
+| **o** R | **p** I+P | **q** T+I+R+P | **r** T+M | **s** M+R | **t** M | **u** T+P |
+| **v** M+P | **w** T+I+M+R | **x** T+M+P | **y** I+M+R+P | **z** T+I+M+P | | |
+
+- **Space and sentence ends** are thumb taps, as above.
+- **Comma** I+M+P, **apostrophe** T+I+P, **backspace** all five keys.
+- **123** (T+I+M) switches to numbers. The digits are the finger runs from the
+  table above, without the thumb. A space ends number mode; before a letter,
+  as in *3pm*, press 123 again.
+- **Symbols and Enter** are chords in number mode; see the Sheet tab.
+- **Capitals:** automatic after a sentence end, otherwise press 123 twice
+  before the letter.
+
+After the eleven letter levels come levels for marks, numbers, symbols and
+whole sentences. Progress and statistics are kept separately for each mode. On
+a phone the thumb pad is on the opposite edge; on a computer the thumb is the
+space bar. Many keyboards can't register four or five keys at once, so the
+phone is the better choice here.
 
 ## Try it on a normal keyboard
 
@@ -133,6 +165,7 @@ word.
 | Path | What it is |
 |------|------------|
 | `layouts/accord.json` | the layout above |
+| `layouts/chords26.json` | the 26-chord layout |
 | `models/accord.pt` | our own network (PyTorch) |
 | `accord/` | language-model decoder, network, word list support, try-it tool |
 | `scripts/` | corpus preparation, layout search, training, evaluation |

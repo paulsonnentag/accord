@@ -240,7 +240,30 @@ Caveats:
   come from the same kinds of text as the test, which favours the dictionary.
 - Custom words (`userwords.py`) aren't connected to this decoder yet.
 
-## 6. Limitations and next steps
+## 6. An exact alternative: 26 chords
+
+With the thumb as a fifth key there are 31 chords, enough for one per letter
+(`layouts/chords26.json`). The thumb alone is space and all five keys are
+backspace. `scripts/search_chords.py` puts the letters, comma, apostrophe and
+the number key on the other 29, minimising effort × frequency plus a small cost
+for fingers that two consecutive chords share. Nine of twelve restarts found
+the same layout; the other three were within 0.1% of its cost.
+
+| | 7 presses | 26 chords |
+|---|---|---|
+| Mean effort per letter | 1.21 | 1.52 |
+| Letters on one finger or two neighbours, no thumb | 100% | 54% |
+| Letters that need the thumb | 0% | 31% |
+| Letters on a chord that skips a finger | 0% | 6% (p b v k j x q z) |
+| Decoding errors | about 2% of words | none |
+
+The efforts are guesses. A first version of them put 9% of letters on chords
+that skip a finger; those were then made more expensive by hand. The trainer
+logs the timing and errors of every press, which should replace the guesses.
+Slips weren't modelled: nearly every chord has a meaning, so a slip types a
+wrong character.
+
+## 7. Limitations and next steps
 
 - **Compute.** The network was trained on a 4-core CPU for 2.5 hours (about
   24M presses, 2,931 steps). That's far less than a network like this can use. A
@@ -266,6 +289,7 @@ scripts/reproduce.sh work    # corpus, n-grams, search, layouts, training, evalu
 | Layout search | `scripts/search_layout.py`, `scripts/search_alphabetical.py` | 50 min |
 | Layout table | `scripts/finalize_layouts.py` → `results/layouts.json` | 2 min |
 | Network | `scripts/train.py` | 150 min (budget) |
+| 26-chord layout | `scripts/search_chords.py` | under 1 min |
 | Evaluation | `scripts/evaluate.py` → `results/final_test.json` | 30 min |
 | Language model | `scripts/evaluate_llm.py` → `results/llm_*.json` | 8 min (135M), 13 min (360M) |
 | Web trainer data / model | `scripts/build_trainer_data.py`, `scripts/export_web_model.py` | 1 min |
