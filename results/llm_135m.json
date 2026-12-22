@@ -1,0 +1,565 @@
+{
+ "llm": "135m",
+ "split": "test",
+ "beam": 8,
+ "margin": 10.0,
+ "seconds_per_word_one_core": 0.337,
+ "model_calls_per_word": 4.11,
+ "wall_seconds": 446,
+ "only_llm_right": 96,
+ "only_dictionary_right": 51,
+ "sources": {
+  "blog": {
+   "llm": {
+    "words": 1136,
+    "word_acc": 0.96567,
+    "word_acc_known": 0.97581,
+    "word_acc_oov": 0.4,
+    "exact_word_acc": 0.88028,
+    "case_acc": 0.9608,
+    "comma_precision": 0.51515,
+    "comma_recall": 0.70833,
+    "apostrophe_precision": 0.86957,
+    "apostrophe_recall": 0.86957
+   },
+   "typing": {
+    "words": 1136,
+    "word_acc": 0.95511,
+    "word_acc_known": 0.96505,
+    "word_acc_oov": 0.4,
+    "exact_word_acc": 0.86796,
+    "case_acc": 0.9576,
+    "comma_precision": null,
+    "comma_recall": 0.0,
+    "apostrophe_precision": 0.89744,
+    "apostrophe_recall": 0.76087
+   },
+   "dict": {
+    "words": 1136,
+    "word_acc": 0.95775,
+    "word_acc_known": 0.97491,
+    "word_acc_oov": 0.0,
+    "exact_word_acc": 0.76585,
+    "case_acc": 0.86121,
+    "comma_precision": null,
+    "comma_recall": 0.0,
+    "apostrophe_precision": null,
+    "apostrophe_recall": 0.0
+   },
+   "net": {
+    "words": 1136,
+    "word_acc": 0.86708,
+    "word_acc_known": 0.87993,
+    "word_acc_oov": 0.15,
+    "exact_word_acc": 0.80106,
+    "case_acc": 0.96853,
+    "comma_precision": 0.0,
+    "comma_recall": 0.0,
+    "apostrophe_precision": 0.91892,
+    "apostrophe_recall": 0.73913
+   }
+  },
+  "all": {
+   "llm": {
+    "words": 4642,
+    "word_acc": 0.9735,
+    "word_acc_known": 0.98136,
+    "word_acc_oov": 0.53659,
+    "exact_word_acc": 0.91189,
+    "case_acc": 0.97123,
+    "comma_precision": 0.62736,
+    "comma_recall": 0.64563,
+    "apostrophe_precision": 0.92,
+    "apostrophe_recall": 0.93243
+   },
+   "typing": {
+    "words": 4642,
+    "word_acc": 0.96316,
+    "word_acc_known": 0.97105,
+    "word_acc_oov": 0.52439,
+    "exact_word_acc": 0.8785,
+    "case_acc": 0.95907,
+    "comma_precision": null,
+    "comma_recall": 0.0,
+    "apostrophe_precision": 0.92913,
+    "apostrophe_recall": 0.7973
+   },
+   "dict": {
+    "words": 4642,
+    "word_acc": 0.96381,
+    "word_acc_known": 0.98114,
+    "word_acc_oov": 0.0,
+    "exact_word_acc": 0.76562,
+    "case_acc": 0.84354,
+    "comma_precision": null,
+    "comma_recall": 0.0,
+    "apostrophe_precision": null,
+    "apostrophe_recall": 0.0
+   },
+   "net": {
+    "words": 4642,
+    "word_acc": 0.86988,
+    "word_acc_known": 0.88399,
+    "word_acc_oov": 0.08537,
+    "exact_word_acc": 0.80676,
+    "case_acc": 0.97301,
+    "comma_precision": 0.75,
+    "comma_recall": 0.01456,
+    "apostrophe_precision": 0.92793,
+    "apostrophe_recall": 0.69595
+   }
+  },
+  "subs": {
+   "llm": {
+    "words": 916,
+    "word_acc": 0.95087,
+    "word_acc_known": 0.96644,
+    "word_acc_oov": 0.31818,
+    "exact_word_acc": 0.89847,
+    "case_acc": 0.97359,
+    "comma_precision": 0.88889,
+    "comma_recall": 0.57143,
+    "apostrophe_precision": 0.98182,
+    "apostrophe_recall": 0.94737
+   },
+   "typing": {
+    "words": 916,
+    "word_acc": 0.94214,
+    "word_acc_known": 0.95749,
+    "word_acc_oov": 0.31818,
+    "exact_word_acc": 0.83734,
+    "case_acc": 0.95597,
+    "comma_precision": null,
+    "comma_recall": 0.0,
+    "apostrophe_precision": 0.97674,
+    "apostrophe_recall": 0.73684
+   },
+   "dict": {
+    "words": 916,
+    "word_acc": 0.95852,
+    "word_acc_known": 0.9821,
+    "word_acc_oov": 0.0,
+    "exact_word_acc": 0.65721,
+    "case_acc": 0.75171,
+    "comma_precision": null,
+    "comma_recall": 0.0,
+    "apostrophe_precision": null,
+    "apostrophe_recall": 0.0
+   },
+   "net": {
+    "words": 916,
+    "word_acc": 0.8548,
+    "word_acc_known": 0.87472,
+    "word_acc_oov": 0.04545,
+    "exact_word_acc": 0.77838,
+    "case_acc": 0.97701,
+    "comma_precision": 1.0,
+    "comma_recall": 0.05357,
+    "apostrophe_precision": 0.95122,
+    "apostrophe_recall": 0.68421
+   }
+  },
+  "web": {
+   "llm": {
+    "words": 942,
+    "word_acc": 0.98089,
+    "word_acc_known": 0.99129,
+    "word_acc_oov": 0.58333,
+    "exact_word_acc": 0.91189,
+    "case_acc": 0.9632,
+    "comma_precision": 0.54054,
+    "comma_recall": 0.60606,
+    "apostrophe_precision": 0.83333,
+    "apostrophe_recall": 1.0
+   },
+   "typing": {
+    "words": 942,
+    "word_acc": 0.96921,
+    "word_acc_known": 0.9793,
+    "word_acc_oov": 0.58333,
+    "exact_word_acc": 0.88429,
+    "case_acc": 0.94743,
+    "comma_precision": null,
+    "comma_recall": 0.0,
+    "apostrophe_precision": 0.85714,
+    "apostrophe_recall": 0.8
+   },
+   "dict": {
+    "words": 942,
+    "word_acc": 0.95117,
+    "word_acc_known": 0.97603,
+    "word_acc_oov": 0.0,
+    "exact_word_acc": 0.79406,
+    "case_acc": 0.86496,
+    "comma_precision": null,
+    "comma_recall": 0.0,
+    "apostrophe_precision": null,
+    "apostrophe_recall": 0.0
+   },
+   "net": {
+    "words": 942,
+    "word_acc": 0.84076,
+    "word_acc_known": 0.86275,
+    "word_acc_oov": 0.0,
+    "exact_word_acc": 0.77601,
+    "case_acc": 0.9596,
+    "comma_precision": null,
+    "comma_recall": 0.0,
+    "apostrophe_precision": 0.75,
+    "apostrophe_recall": 0.4
+   }
+  },
+  "reddit": {
+   "llm": {
+    "words": 744,
+    "word_acc": 0.99059,
+    "word_acc_known": 0.99053,
+    "word_acc_oov": 1.0,
+    "exact_word_acc": 0.95699,
+    "case_acc": 0.98643,
+    "comma_precision": 0.64865,
+    "comma_recall": 0.88889,
+    "apostrophe_precision": 1.0,
+    "apostrophe_recall": 0.96429
+   },
+   "typing": {
+    "words": 744,
+    "word_acc": 0.98387,
+    "word_acc_known": 0.98376,
+    "word_acc_oov": 1.0,
+    "exact_word_acc": 0.91935,
+    "case_acc": 0.97131,
+    "comma_precision": null,
+    "comma_recall": 0.0,
+    "apostrophe_precision": 1.0,
+    "apostrophe_recall": 0.96429
+   },
+   "dict": {
+    "words": 744,
+    "word_acc": 0.98522,
+    "word_acc_known": 0.99188,
+    "word_acc_oov": 0.0,
+    "exact_word_acc": 0.81989,
+    "case_acc": 0.8854,
+    "comma_precision": null,
+    "comma_recall": 0.0,
+    "apostrophe_precision": null,
+    "apostrophe_recall": 0.0
+   },
+   "net": {
+    "words": 744,
+    "word_acc": 0.93145,
+    "word_acc_known": 0.9364,
+    "word_acc_oov": 0.2,
+    "exact_word_acc": 0.87903,
+    "case_acc": 0.98701,
+    "comma_precision": null,
+    "comma_recall": 0.0,
+    "apostrophe_precision": 0.95833,
+    "apostrophe_recall": 0.82143
+   }
+  },
+  "brown": {
+   "llm": {
+    "words": 583,
+    "word_acc": 0.99142,
+    "word_acc_known": 0.9913,
+    "word_acc_oov": 1.0,
+    "exact_word_acc": 0.93997,
+    "case_acc": 0.98097,
+    "comma_precision": 0.66667,
+    "comma_recall": 0.59259,
+    "apostrophe_precision": 0.5,
+    "apostrophe_recall": 1.0
+   },
+   "typing": {
+    "words": 583,
+    "word_acc": 0.98456,
+    "word_acc_known": 0.98435,
+    "word_acc_oov": 1.0,
+    "exact_word_acc": 0.90566,
+    "case_acc": 0.9669,
+    "comma_precision": null,
+    "comma_recall": 0.0,
+    "apostrophe_precision": 0.5,
+    "apostrophe_recall": 1.0
+   },
+   "dict": {
+    "words": 583,
+    "word_acc": 0.96741,
+    "word_acc_known": 0.98087,
+    "word_acc_oov": 0.0,
+    "exact_word_acc": 0.8199,
+    "case_acc": 0.88652,
+    "comma_precision": null,
+    "comma_recall": 0.0,
+    "apostrophe_precision": null,
+    "apostrophe_recall": 0.0
+   },
+   "net": {
+    "words": 583,
+    "word_acc": 0.86106,
+    "word_acc_known": 0.86957,
+    "word_acc_oov": 0.25,
+    "exact_word_acc": 0.79931,
+    "case_acc": 0.96813,
+    "comma_precision": null,
+    "comma_recall": 0.0,
+    "apostrophe_precision": 1.0,
+    "apostrophe_recall": 1.0
+   }
+  },
+  "email": {
+   "llm": {
+    "words": 321,
+    "word_acc": 0.97196,
+    "word_acc_known": 0.97484,
+    "word_acc_oov": 0.66667,
+    "exact_word_acc": 0.90654,
+    "case_acc": 0.97115,
+    "comma_precision": 0.58333,
+    "comma_recall": 0.46667,
+    "apostrophe_precision": 0.5,
+    "apostrophe_recall": 1.0
+   },
+   "typing": {
+    "words": 321,
+    "word_acc": 0.94704,
+    "word_acc_known": 0.95283,
+    "word_acc_oov": 0.33333,
+    "exact_word_acc": 0.87227,
+    "case_acc": 0.96382,
+    "comma_precision": null,
+    "comma_recall": 0.0,
+    "apostrophe_precision": 0.5,
+    "apostrophe_recall": 1.0
+   },
+   "dict": {
+    "words": 321,
+    "word_acc": 0.98131,
+    "word_acc_known": 0.99057,
+    "word_acc_oov": 0.0,
+    "exact_word_acc": 0.76636,
+    "case_acc": 0.80317,
+    "comma_precision": null,
+    "comma_recall": 0.0,
+    "apostrophe_precision": null,
+    "apostrophe_recall": 0.0
+   },
+   "net": {
+    "words": 321,
+    "word_acc": 0.88162,
+    "word_acc_known": 0.88994,
+    "word_acc_oov": 0.0,
+    "exact_word_acc": 0.84424,
+    "case_acc": 0.9894,
+    "comma_precision": null,
+    "comma_recall": 0.0,
+    "apostrophe_precision": null,
+    "apostrophe_recall": 0.0
+   }
+  }
+ },
+ "confusions": [
+  [
+   "ruies",
+   "quies",
+   4
+  ],
+  [
+   "mathesar",
+   "mattekar",
+   3
+  ],
+  [
+   "na",
+   "la",
+   3
+  ],
+  [
+   "reiiabie",
+   "weiyanye",
+   2
+  ],
+  [
+   "l",
+   "b",
+   2
+  ],
+  [
+   "nigger",
+   "bigger",
+   2
+  ],
+  [
+   "callejas",
+   "dalberts",
+   2
+  ],
+  [
+   "eiuding",
+   "miscile",
+   2
+  ],
+  [
+   "of",
+   "cv",
+   2
+  ],
+  [
+   "g",
+   "e",
+   2
+  ],
+  [
+   "heip",
+   "tepi",
+   1
+  ],
+  [
+   "hamaguri",
+   "tamaguri",
+   1
+  ],
+  [
+   "keiretsu",
+   "seiretsu",
+   1
+  ],
+  [
+   "toid",
+   "toyd",
+   1
+  ],
+  [
+   "oniy",
+   "clip",
+   1
+  ],
+  [
+   "technoiogy",
+   "technopoep",
+   1
+  ],
+  [
+   "quellek",
+   "jumbles",
+   1
+  ],
+  [
+   "eak",
+   "gas",
+   1
+  ],
+  [
+   "lht",
+   "bat",
+   1
+  ],
+  [
+   "jamis",
+   "ramps",
+   1
+  ],
+  [
+   "look",
+   "book",
+   1
+  ],
+  [
+   "cpj",
+   "dpr",
+   1
+  ],
+  [
+   "iast",
+   "past",
+   1
+  ],
+  [
+   "iike",
+   "pike",
+   1
+  ],
+  [
+   "uh",
+   "sa",
+   1
+  ],
+  [
+   "aka",
+   "tut",
+   1
+  ],
+  [
+   "anotha",
+   "alotta",
+   1
+  ],
+  [
+   "iike",
+   "fike",
+   1
+  ],
+  [
+   "taik",
+   "this",
+   1
+  ],
+  [
+   "evii",
+   "effy",
+   1
+  ],
+  [
+   "piundering",
+   "ffundering",
+   1
+  ],
+  [
+   "naturai",
+   "naturay",
+   1
+  ],
+  [
+   "web",
+   "jeb",
+   1
+  ],
+  [
+   "mm",
+   "me",
+   1
+  ],
+  [
+   "hmm",
+   "tee",
+   1
+  ],
+  [
+   "field",
+   "yield",
+   1
+  ],
+  [
+   "ofdreams",
+   "didreams",
+   1
+  ],
+  [
+   "palibhasay",
+   "palintasty",
+   1
+  ],
+  [
+   "pare",
+   "farm",
+   1
+  ],
+  [
+   "parehas",
+   "farmats",
+   1
+  ]
+ ]
+}

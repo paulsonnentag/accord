@@ -44,3 +44,9 @@ python3 scripts/train.py --layout layouts/accord.json --data "$W/corpus" --minut
     --d 256 --layers 4 --ff 1024 --threads 4 --out models/accord.pt
 python3 scripts/evaluate.py --model models/accord.pt --ngram "$W/ngram.npz" --data "$W/corpus" \
     --split test --segments 2000 --out results/final_test.json
+
+# 7. pretrained language models on the same presses (no training)
+for M in 135m 360m; do
+  python3 scripts/evaluate_llm.py --llm $M --ngram "$W/ngram.npz" --data "$W/corpus" \
+      --segments 40 --out results/llm_$M.json
+done

@@ -3,7 +3,7 @@
 A one-hand chord keyboard: a grip held in the fist, one key under each finger
 and one under the thumb. You type a word by pressing one finger key (or two
 neighbouring keys together) per letter. Every press stands for a small group
-of letters, and a neural network works out from the context which word you
+of letters, and a language model works out from the context which word you
 meant, much like predictive text on old phone keypads, but using the whole
 sentence.
 
@@ -32,11 +32,11 @@ Each letter is one press. Seven presses carry letters:
 
 For example, *the* is `I I M`, and *you* is `R P M+R`.
 
-Just press the group of each letter. You never pick the letter itself. The
-network chooses it when it sees the surrounding words. It also adds commas,
-apostrophes (`dont` becomes *don't*) and capitals inside a sentence. Words it
-has never seen, such as names, can still be typed: the network decodes letter
-by letter, not from a fixed word list.
+Just press the group of each letter. You never pick the letter itself. A small
+language model chooses it from the surrounding words, and may rewrite earlier
+words as you type more. It also adds capitals, apostrophes (`dont` becomes
+*don't*) and many commas. Words that are in no word list, such as names, can
+still be typed, but come out right less often (about 7 in 10).
 
 About 69% of all typing is single-finger presses. The weakest combination,
 ring + pinky, carries only 8%.
@@ -115,9 +115,11 @@ You don't need the hardware to try the decoder either:
 
 ```
 pip install -r requirements.txt   # torch: see requirements.txt
-python -m accord.try_it           # type normal English; see the presses and
+python -m accord.try_it --llm 360m  # type normal English; see the presses and
                                   # what the keyboard would decode
-python -m accord.try_it --presses # type the presses yourself:
+                                  # (135m: smaller and faster; without --llm:
+                                  # our own network, less accurate)
+python -m accord.try_it --llm 360m --presses  # type the presses yourself:
                                   #   j k l ;  = index middle ring pinky
                                   #   u i o    = I+M  M+R  R+P
                                   #   space . ! ?  and digits as usual
@@ -131,8 +133,8 @@ word.
 | Path | What it is |
 |------|------------|
 | `layouts/accord.json` | the layout above |
-| `models/accord.pt` | the trained network (PyTorch) |
-| `accord/` | decoder, network, word list support, try-it tool |
+| `models/accord.pt` | our own network (PyTorch) |
+| `accord/` | language-model decoder, network, word list support, try-it tool |
 | `scripts/` | corpus preparation, layout search, training, evaluation |
 | `REPORT.md` | how the layout was chosen and how well it decodes |
 

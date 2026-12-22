@@ -22,7 +22,7 @@ _December 2026. All numbers can be regenerated with `scripts/setup.sh` and
 - The remaining confusions are pairs of real words with the same presses:
   *dr/or*, *book/look*, *cut/out*, *met/get*, *haha/that*.
 
-**Decoder** (test set, 213k words from six sources, `results/final_test.json`):
+**Decoder** (test set, 213k words from five sources, Brown not included, `results/final_test.json`):
 
 | Decoder | Words right | Known words | Unknown words |
 |---|---|---|---|
@@ -30,11 +30,17 @@ _December 2026. All numbers can be regenerated with `scripts/setup.sh` and
 | Network + word list | 90.1% | 91.0% | 10.3% |
 | Network alone | 87.7% | 88.5% | 10.4% |
 
-The dictionary decoder is clearly better today. The network trained for only
-2.5 hours on a CPU and hasn't caught up yet (section 4). Its accuracy was
-still climbing when it stopped. Its strengths are case (97.1% right) and
-apostrophes (77% found, 89% precise), which the dictionary decoder doesn't
-produce.
+Our own network, trained for only 2.5 hours on a CPU, is clearly worse than the
+dictionary (section 4). A **pretrained small language model**, restricted to
+texts that fit the presses, beats both without any training (section 5). It was
+tested on a smaller sample (4,642 words), with all decoders on the same text:
+
+| Decoder | Words right | Known words | Unknown words | Case, commas and apostrophes right too |
+|---|---|---|---|---|
+| SmolLM2-360M | **98.0%** | **98.4%** | **70.7%** | **91.5%** |
+| SmolLM2-135M | 97.4% | 98.1% | 53.7% | 91.2% |
+| Dictionary + word bigrams | 96.4% | 98.1% | 0% | 76.6% |
+| Our network | 87.0% | 88.4% | 8.5% | 80.7% |
 
 ## 1. Corpus
 
@@ -188,11 +194,53 @@ Other network numbers:
 The network's dev letter accuracy went 54% → 84% → 95.6% at steps
 200 / 800 / 2931, and was still rising at the end.
 
-**What to use now:** the dictionary + bigram decoder for words, and the
-network for case and apostrophes and for words outside the list. The network
-should take over once it's trained longer.
+**What to use now:** the language-model decoder of the next section.
 
-## 5. Limitations and next steps
+## 5. Pretrained language model as decoder
+
+`accord/llm.py` uses SmolLM2 (135M or 360M parameters) as it is. It writes the
+text token by token, but may only pick tokens whose letters fit the next
+presses. Commas and apostrophes cost no press, so it adds them where they are
+likely. A beam search keeps the 8 best texts at every word end, so a later word
+can still change earlier ones.
+
+Test: 40 segments per source, 4,642 words (`results/llm_135m.json`,
+`results/llm_360m.json`; `scripts/evaluate_llm.py`). Words right:
+
+| Source | Words | 360M | 135M | Dictionary | Our network |
+|---|---|---|---|---|---|
+| web | 942 | 98.2% | 98.1% | 95.1% | 84.1% |
+| reddit | 744 | 98.8% | 99.1% | 98.5% | 93.2% |
+| subtitles | 916 | 96.5% | 95.1% | 95.9% | 85.5% |
+| email | 321 | 96.9% | 97.2% | 98.1% | 88.2% |
+| blogs | 1,136 | 98.1% | 96.6% | 95.8% | 86.7% |
+| Brown | 583 | 99.1% | 99.1% | 96.7% | 86.1% |
+| **all** | **4,642** | **98.0%** | **97.4%** | **96.4%** | **87.0%** |
+
+- **Word by word:** the 360M model gets 115 words right that the dictionary
+  gets wrong, and 42 the other way round (135M: 96 and 51).
+- **Most of the gain is unknown words.** On words in the 80k list the 135M model
+  only ties with the dictionary (98.1% each); the 360M model is slightly ahead
+  (98.4%).
+- **Rewriting earlier words matters.** Right after a word is typed, 97.0% are
+  right (360M); once the rest of the text is known, 98.0%.
+- **Punctuation (360M):** commas 60% found, 67% precise; apostrophes 89% found,
+  92% precise.
+- **Cost:** 0.34 s (135M) and 0.62 s (360M) per word on one server core with
+  bfloat16 matrix instructions, about 4 model calls per word. Not yet measured
+  on a phone.
+
+Caveats:
+- The sample is small. Differences of about one point within a single source
+  mean little.
+- The subtitle text contains scanning errors (*reiiabie*, *technoiogy*), which
+  no decoder can be expected to reproduce and which hurt the language model most.
+- SmolLM2 was trained on public web text, and may have seen some of the web, blog,
+  reddit or Brown passages. The dictionary's word counts, on the other hand,
+  come from the same kinds of text as the test, which favours the dictionary.
+- Custom words (`userwords.py`) aren't connected to this decoder yet.
+
+## 6. Limitations and next steps
 
 - **Compute.** The network was trained on a 4-core CPU for 2.5 hours (about
   24M presses, 2,931 steps). That's far less than a network like this can use. A
@@ -219,4 +267,5 @@ scripts/reproduce.sh work    # corpus, n-grams, search, layouts, training, evalu
 | Layout table | `scripts/finalize_layouts.py` → `results/layouts.json` | 2 min |
 | Network | `scripts/train.py` | 150 min (budget) |
 | Evaluation | `scripts/evaluate.py` → `results/final_test.json` | 30 min |
+| Language model | `scripts/evaluate_llm.py` → `results/llm_*.json` | 8 min (135M), 13 min (360M) |
 | Web trainer data / model | `scripts/build_trainer_data.py`, `scripts/export_web_model.py` | 1 min |
