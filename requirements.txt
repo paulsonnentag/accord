@@ -3,6 +3,7 @@ numba>=0.60
 pyarrow>=15
 huggingface_hub>=0.24
 nltk>=3.9
+transformers>=4.56   # only for the language-model decoder (accord/llm.py)
 # CPU build is enough; install with:
 #   pip install torch --index-url https://download.pytorch.org/whl/cpu
 torch>=2.3

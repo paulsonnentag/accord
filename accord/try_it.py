@@ -3,6 +3,8 @@
   python -m accord.try_it                 # simulate: type normal text, see what
                                           # the controller would produce
   python -m accord.try_it --presses       # type finger presses on a normal keyboard
+  python -m accord.try_it --llm 135m      # decode with a pretrained language model
+                                          # (135m or 360m, downloaded on first use)
   python -m accord.try_it --words my_words.txt   # with custom words (one per line)
 
 Press mode keys (one line = what you typed; Enter decodes):
@@ -46,10 +48,17 @@ def main():
     ap.add_argument("--presses", action="store_true")
     ap.add_argument("--words", help="file with custom words, one per line")
     ap.add_argument("--bonus", type=float, default=4.0, help="how strongly custom words are preferred")
+    ap.add_argument("--llm", help="use a pretrained language model: 135m, 360m or a Hugging Face name")
     a = ap.parse_args()
+    if a.llm and a.words:
+        ap.error("--words doesn't work with --llm yet")
     model, enc, ck = load_model(a.model)
     layout = ck["layout"]
     user = UserWords.from_file(enc, a.words, a.bonus) if a.words else None
+    llm = None
+    if a.llm:
+        from .llm import LLMDecoder
+        llm = LLMDecoder(a.llm, enc)
     print("Layout:", "  ".join(f"{p}={g}" for p, g in layout["presses"].items()))
     print("Type a line and press Enter (Ctrl-D to quit).")
     for line in sys.stdin:
@@ -66,6 +75,16 @@ def main():
                 shown.append(names[t - 1] if 1 <= t <= 7 else "_")
             print("presses:", " ".join(shown))
         if not ids:
+            continue
+        if llm:
+            trace = []
+            out = llm.decode(ids, trace)
+            # the screen after each word, whenever earlier text was rewritten
+            for before, now in zip(trace, trace[1:]):
+                if not now.startswith(before):
+                    print("rewritten:", before, " ->  ", now)
+            print("decoded:", out)
+            print("alternatives:", " | ".join(t for _, t in llm.last_beam[1:4]))
             continue
         out = user.decode(model, ids) if user else predict(model, enc, [ids])[0]
         print("decoded:", out)
